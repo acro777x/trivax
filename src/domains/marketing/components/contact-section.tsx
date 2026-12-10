@@ -57,7 +57,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     phone: '',
     message: initialService ? buildServiceTemplate(initialService) : '',
   });
-  const [attachmentName, setAttachmentName] = useState<string>('');
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'loading' | 'success'>('idle');
 
@@ -110,7 +109,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
       `Email: ${formData.email}`,
       formData.phone ? `Phone: ${formData.phone}` : null,
       selectedService ? `Selected Service: ${selectedService}` : null,
-      attachmentName ? `Attached Requirement File (please attach manually in email): ${attachmentName}` : null,
       '',
       'Project Overview:',
       formData.message || '(No message provided)',
@@ -383,22 +381,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   className="w-full rounded-lg bg-surface-2 border border-transparent focus:border-primary focus:bg-white px-3.5 py-2.5 text-sm text-text focus:outline-none transition-colors resize-y"
-                />
-              </div>
-
-              {/* Attach Your Requirement */}
-              <div className="space-y-1.5">
-                <label htmlFor="discuss-file" className="block text-xs font-medium text-text">
-                  Attach Your Requirement
-                </label>
-                <input
-                  id="discuss-file"
-                  type="file"
-                  onChange={(e) => {
-                    const file = e.target.files?.[0];
-                    setAttachmentName(file ? file.name : '');
-                  }}
-                  className="block w-full text-xs text-text-muted file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border file:border-line file:text-xs file:font-medium file:bg-surface file:text-text hover:file:border-primary cursor-pointer"
                 />
               </div>
 
