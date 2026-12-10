@@ -166,7 +166,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-2 text-xs font-mono text-text-muted hover:text-primary transition-colors mb-8"
+            className="inline-flex items-center gap-2 min-h-[44px] px-2 -ml-2 text-xs font-mono text-text-muted hover:text-primary transition-colors mb-6 cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to home</span>
@@ -305,7 +305,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   id="discuss-service"
                   value={selectedService}
                   onChange={(e) => handleServiceChange(e.target.value)}
-                  className="w-full rounded-lg bg-surface-2 border border-transparent focus:border-primary focus:bg-white px-3.5 py-2.5 text-sm text-text focus:outline-none transition-colors"
+                  className="w-full min-h-[44px] rounded-lg bg-surface-2 border border-transparent focus:border-primary focus:bg-white px-3.5 py-2.5 text-base text-text focus:outline-none transition-colors"
                 >
                   <option value="">Select a service (optional)</option>
                   {allOptions.map((opt) => (
@@ -329,7 +329,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     setFormData({ ...formData, name: e.target.value });
                     if (errors.name) setErrors({ ...errors, name: '' });
                   }}
-                  className={`w-full rounded-lg bg-surface-2 border px-3.5 py-2.5 text-sm text-text focus:outline-none focus:bg-white transition-colors ${
+                  className={`w-full min-h-[44px] rounded-lg bg-surface-2 border px-3.5 py-2.5 text-base text-text focus:outline-none focus:bg-white transition-colors ${
                     errors.name ? 'border-red-500' : 'border-transparent focus:border-primary'
                   }`}
                 />
@@ -349,7 +349,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     setFormData({ ...formData, email: e.target.value });
                     if (errors.email) setErrors({ ...errors, email: '' });
                   }}
-                  className={`w-full rounded-lg bg-surface-2 border px-3.5 py-2.5 text-sm text-text focus:outline-none focus:bg-white transition-colors ${
+                  className={`w-full min-h-[44px] rounded-lg bg-surface-2 border px-3.5 py-2.5 text-base text-text focus:outline-none focus:bg-white transition-colors ${
                     errors.email ? 'border-red-500' : 'border-transparent focus:border-primary'
                   }`}
                 />
@@ -366,7 +366,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   type="tel"
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  className="w-full rounded-lg bg-surface-2 border border-transparent focus:border-primary focus:bg-white px-3.5 py-2.5 text-sm text-text focus:outline-none transition-colors"
+                  className="w-full min-h-[44px] rounded-lg bg-surface-2 border border-transparent focus:border-primary focus:bg-white px-3.5 py-2.5 text-base text-text focus:outline-none transition-colors"
                 />
               </div>
 
@@ -380,7 +380,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   rows={5}
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full rounded-lg bg-surface-2 border border-transparent focus:border-primary focus:bg-white px-3.5 py-2.5 text-sm text-text focus:outline-none transition-colors resize-y"
+                  className="w-full rounded-lg bg-surface-2 border border-transparent focus:border-primary focus:bg-white px-3.5 py-2.5 text-base text-text focus:outline-none transition-colors resize-y"
                 />
               </div>
 
@@ -389,7 +389,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 <button
                   type="submit"
                   disabled={submitStatus === 'loading'}
-                  className="inline-flex items-center justify-center rounded-lg bg-primary text-primary-ink font-display font-bold text-sm px-7 py-3 hover:brightness-110 transition-all active:scale-95 disabled:opacity-70 cursor-pointer"
+                  className="inline-flex items-center justify-center min-h-[44px] w-full sm:w-auto rounded-lg bg-primary text-primary-ink font-display font-bold text-sm px-7 py-3 hover:brightness-110 transition-all active:scale-95 disabled:opacity-70 cursor-pointer"
                 >
                   {submitStatus === 'loading'
                     ? 'Preparing...'

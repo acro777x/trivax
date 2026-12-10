@@ -70,7 +70,7 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-2 text-xs font-mono text-text-muted hover:text-primary transition-colors mb-8"
+            className="inline-flex items-center gap-2 min-h-[44px] px-2 -ml-2 text-xs font-mono text-text-muted hover:text-primary transition-colors mb-6 cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to home</span>

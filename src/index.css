@@ -52,12 +52,20 @@ html {
 
 body {
   font-family: var(--font-sans);
+  font-size: 16px;
   background-color: var(--bg);
   color: var(--text);
-  line-height: 1.6;
+  line-height: 1.55;
   overflow-x: hidden;
   margin: 0;
-  padding: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+/* Responsive media defaults */
+img,
+video {
+  max-width: 100%;
+  height: auto;
 }
 
 /* Accessible focus ring */

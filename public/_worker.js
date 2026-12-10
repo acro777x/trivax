@@ -106,7 +106,6 @@ export default {
           timestamp: Date.now(),
           configuredModel: activeModel,
           hasOpenRouterKey: hasKey,
-          envKeys: env ? Object.keys(env) : [],
           site: env?.OPENROUTER_SITE_NAME || "Kavirox Space",
           security: "OWASP-Top-10-LLM-2025/2026-Hardened"
         }),
@@ -204,9 +203,10 @@ export default {
       }
 
       // Cap to last 10 messages and sanitize (OWASP LLM01, LLM10)
-      const recentMessages = messages.slice(-10);
+      // Strip client-supplied system messages so clients cannot override the server prompt.
+      const recentMessages = messages.slice(-10).filter((msg) => msg && msg.role !== "system");
       const sanitizedMessages = recentMessages.map((msg) => {
-        const role = msg.role === "system" || msg.role === "assistant" ? msg.role : "user";
+        const role = msg.role === "assistant" ? "assistant" : "user";
         return {
           role,
           content: sanitizeInputText(msg.content)

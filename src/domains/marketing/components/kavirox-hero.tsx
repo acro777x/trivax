@@ -25,39 +25,51 @@ export const KaviroxHero: React.FC = () => {
   return (
     <section
       id="top"
-      className="relative w-full h-[100svh] min-h-[640px] flex flex-col items-center justify-center overflow-hidden bg-bg isolate px-5 sm:px-8 text-center"
+      className="relative w-full min-h-[100dvh] flex flex-col items-center justify-center overflow-hidden bg-bg isolate px-4 sm:px-8 pt-20 pb-10 text-center"
       aria-label="Kavirox Hero"
     >
-      {/* Single restrained WebGL Gradient ASCII Horizon on crisp white */}
+      {/* Single restrained WebGL Gradient ASCII Horizon on full desktop tier; lightweight CSS fallback on mobile/lite */}
       <div className="absolute inset-0 -z-30 pointer-events-auto">
-        <Suspense fallback={<div className="w-full h-full bg-white" />}>
-          <GradientASCII
-            colors={[...ASCII_RAMP]}
-            shape="horizon"
-            characters=" .:-=+*#"
-            cellSize={isFull ? 18 : 24}
-            density={0.65}
-            glyphOpacity={0.55}
-            glow={0.1}
-            depthOfField={0}
-            flicker={0.1}
-            softness={0.6}
-            scale={1}
-            flow={0.35}
-            speed={0.8}
-            gradientOpacity={0.6}
-            grain={0.03}
-            variation={0}
-            mouseInteraction={isFull}
-            scrambleRadius={0.08}
-            clickEffect="wave"
-            intro={!qa}
-            lightMode={true}
-            dpr={typeof window !== 'undefined' ? Math.min(window.devicePixelRatio || 1, 2) : 1}
-            fontFamily="Geist Mono Variable"
-            className="w-full h-full"
+        {isFull ? (
+          <Suspense fallback={<div className="w-full h-full bg-white" />}>
+            <GradientASCII
+              colors={[...ASCII_RAMP]}
+              shape="horizon"
+              characters=" .:-=+*#"
+              cellSize={18}
+              density={0.65}
+              glyphOpacity={0.55}
+              glow={0.1}
+              depthOfField={0}
+              flicker={0.1}
+              softness={0.6}
+              scale={1}
+              flow={0.35}
+              speed={0.8}
+              gradientOpacity={0.6}
+              grain={0.03}
+              variation={0}
+              mouseInteraction={true}
+              scrambleRadius={0.08}
+              clickEffect="wave"
+              intro={!qa}
+              lightMode={true}
+              dpr={typeof window !== 'undefined' ? Math.min(window.devicePixelRatio || 1, 2) : 1}
+              fontFamily="Geist Mono Variable"
+              className="w-full h-full"
+            />
+          </Suspense>
+        ) : (
+          <div
+            aria-hidden="true"
+            className="w-full h-full bg-white"
+            style={{
+              backgroundImage:
+                'radial-gradient(rgba(85, 118, 76, 0.14) 1px, transparent 1px)',
+              backgroundSize: '20px 20px',
+            }}
           />
-        </Suspense>
+        )}
       </div>
 
       {/* Soft white radial vignette for crisp legibility */}
@@ -71,9 +83,9 @@ export const KaviroxHero: React.FC = () => {
       />
 
       {/* Minimal Centered Composition */}
-      <div className="relative z-10 max-w-3xl w-full mx-auto flex flex-col items-center justify-center pt-16 pb-10">
+      <div className="relative z-10 max-w-3xl w-full mx-auto flex flex-col items-center justify-center py-8 sm:py-12">
         {/* Display Headline */}
-        <h1 className="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl lg:text-[74px] text-text tracking-tight leading-[1.12] mb-6 caret-transparent select-none">
+        <h1 className="font-display font-extrabold text-[clamp(2.25rem,7.5vw,4.625rem)] text-text tracking-tight leading-[1.12] mb-5 caret-transparent select-none">
           <span className="block">Products that</span>
           <span className="block">
             <span className="text-primary">solve</span> problems.
@@ -81,12 +93,12 @@ export const KaviroxHero: React.FC = () => {
         </h1>
 
         {/* Quiet Second Line */}
-        <p className="font-display text-lg sm:text-xl md:text-2xl text-text/85 font-medium tracking-tight mb-4">
+        <p className="font-display text-[clamp(1.05rem,2.8vw,1.5rem)] text-text/85 font-medium tracking-tight mb-4">
           Technology that moves businesses forward.
         </p>
 
         {/* Supporting Paragraph */}
-        <p className="text-text-muted text-sm sm:text-base leading-relaxed max-w-xl text-pretty mb-8">
+        <p className="text-text-muted text-base leading-relaxed max-w-xl text-pretty mb-8">
           We build digital products and deliver software, AI, automation, security and growth solutions.
           Explore our products, or work with us to build what your business needs.
         </p>

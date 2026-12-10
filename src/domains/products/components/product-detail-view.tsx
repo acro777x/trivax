@@ -90,13 +90,13 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
   return (
     <div
       ref={containerRef}
-      className="min-h-screen bg-bg text-text selection:bg-primary/30 selection:text-white relative z-50"
+      className="min-h-[100dvh] bg-bg text-text selection:bg-primary/20 selection:text-text relative z-50"
     >
       {/* Sticky Slim Top Bar */}
-      <header className="sticky top-0 z-40 w-full bg-white/90 backdrop-blur-md border-b border-line px-4 sm:px-8 py-3.5 flex items-center justify-between">
+      <header className="sticky top-0 z-40 w-full bg-white/90 backdrop-blur-md border-b border-line px-4 sm:px-8 py-2.5 flex items-center justify-between gap-2">
         <button
           onClick={onBack}
-          className="cursor-target inline-flex items-center gap-2 text-sm font-mono text-text-muted hover:text-white transition-colors"
+          className="cursor-target inline-flex items-center gap-2 min-h-[44px] px-2 -ml-2 text-sm font-mono text-text-muted hover:text-primary transition-colors cursor-pointer"
           data-cursor-label="Back"
         >
           <ArrowLeft className="w-4 h-4 text-primary" />
@@ -104,19 +104,19 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
           <span className="sm:hidden">Back</span>
         </button>
 
-        <a href="#top" onClick={(e) => { e.preventDefault(); onBack(); }} className="flex items-center gap-2">
+        <a href="#top" onClick={(e) => { e.preventDefault(); onBack(); }} className="flex items-center gap-2 min-h-[44px] px-1">
           <LogoMark size={24} />
-          <span className="font-display font-bold text-sm text-white tracking-wide">
+          <span className="font-display font-bold text-sm text-text tracking-wide">
             KAVIROX
           </span>
         </a>
 
         <a
           href={inquiryUrl}
-                onClick={(e) => { e.preventDefault(); openEmailInquiry({ source: `Product Detail: ${product.name}` }); }}
+          onClick={(e) => { e.preventDefault(); openEmailInquiry({ source: `Product Detail: ${product.name}` }); }}
           target="_blank"
           rel="noopener noreferrer"
-          className="cursor-target inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full bg-primary text-primary-ink font-display font-bold text-xs hover:brightness-110 transition-all shadow-[0_0_12px_rgba(56, 189, 248,0.3)] shrink-0"
+          className="cursor-target inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full bg-primary text-primary-ink font-display font-bold text-xs hover:brightness-110 transition-all shadow-sm shrink-0"
           data-cursor-label="Open"
         >
           <span className="hidden sm:inline">Discuss a project like this</span>
@@ -133,7 +133,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
           <div className="lg:col-span-7 space-y-5 text-left">
             <div className="flex flex-wrap items-center gap-3">
               <StatusBadge status={product.status} type={product.statusType} />
-              <span className="text-xs font-mono text-text-muted/80 bg-white/5 border border-white/10 px-3 py-1 rounded-full">
+              <span className="text-xs font-mono text-text-muted bg-surface-2 border border-line px-3 py-1 rounded-full">
                 {product.category}
               </span>
             </div>
@@ -141,12 +141,12 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
             <h1
               ref={headingRef}
               tabIndex={-1}
-              className="font-display font-extrabold text-4xl sm:text-6xl md:text-7xl text-white tracking-tight leading-[1.04] outline-none"
+              className="font-display font-extrabold text-[clamp(2.25rem,8vw,4.5rem)] text-text tracking-tight leading-[1.04] outline-none"
             >
               {product.name}
             </h1>
 
-            <p className="text-lg sm:text-xl md:text-2xl text-text-muted font-normal leading-relaxed text-pretty">
+            <p className="text-base sm:text-xl md:text-2xl text-text-muted font-normal leading-relaxed text-pretty">
               {product.oneLine}
             </p>
 
@@ -155,7 +155,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
               {product.tech.map((t, idx) => (
                 <span
                   key={idx}
-                  className="text-xs font-mono text-text-muted/90 bg-surface2/90 border border-white/10 px-3 py-1.5 rounded-lg"
+                  className="text-xs font-mono text-text-muted bg-surface-2 border border-line px-3 py-1.5 rounded-lg"
                 >
                   {t}
                 </span>
@@ -168,7 +168,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                   href={product.externalUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="cursor-target inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-sm font-mono text-white transition-colors border border-white/15"
+                  className="cursor-target inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl bg-surface hover:bg-surface-2 text-sm font-mono text-text transition-colors border border-line"
                 >
                   <span>Open live preview</span>
                   <ArrowUpRight className="w-3.5 h-3.5 text-primary" />
@@ -184,12 +184,12 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
         </div>
 
         {/* The Problem */}
-        <section className="mb-16 sm:mb-24 pt-10 border-t border-white/10">
+        <section className="mb-16 sm:mb-24 pt-10 border-t border-line">
           <div className="max-w-3xl">
             <div className="text-xs font-mono uppercase text-primary tracking-widest mb-2.5">
               The problem
             </div>
-            <h2 className="font-display font-bold text-2xl sm:text-4xl text-white leading-snug">
+            <h2 className="font-display font-bold text-2xl sm:text-4xl text-text leading-snug">
               {product.problem}
             </h2>
           </div>
@@ -208,13 +208,13 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
             {product.featureGroups.map((feature, idx) => (
               <div
                 key={idx}
-                className="rounded-2xl bg-surface/80 border border-white/10 p-5 flex flex-col justify-between"
+                className="rounded-2xl bg-surface border border-line p-5 flex flex-col justify-between"
               >
                 <div>
                   <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary mb-3.5">
                     <CheckCircle2 className="w-4 h-4" />
                   </div>
-                  <h3 className="font-display font-bold text-lg text-white mb-2">
+                  <h3 className="font-display font-bold text-lg text-text mb-2">
                     {feature.title}
                   </h3>
                   <p className="text-sm text-text-muted leading-relaxed">
@@ -228,7 +228,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
 
         {/* Screens Gallery (if screens exist) */}
         {product.screens.length > 0 && (
-          <section className="mb-16 sm:mb-24 pt-10 border-t border-white/10">
+          <section className="mb-16 sm:mb-24 pt-10 border-t border-line">
             <div className="flex items-center justify-between mb-6">
               <div className="text-xs font-mono uppercase text-primary tracking-widest">
                 Screens &amp; Interface
@@ -240,9 +240,9 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
 
             {/* Lead visual: Clean, unobstructed high-fidelity interface showcase */}
             {product.stageImage && (
-              <div className="w-full my-6 rounded-3xl overflow-hidden border border-white/10 bg-gradient-to-b from-white/[0.04] to-transparent p-4 sm:p-8 relative shadow-2xl">
+              <div className="w-full my-6 rounded-3xl overflow-hidden border border-line bg-surface p-4 sm:p-8 relative shadow-sm">
                 <div className="max-w-3xl mx-auto flex flex-col items-center">
-                  <div className="w-full rounded-2xl overflow-hidden border border-white/20 shadow-2xl bg-black/80">
+                  <div className="w-full rounded-2xl overflow-hidden border border-line shadow-sm bg-white">
                     <img
                       src={product.stageImage}
                       alt={`${product.name} Primary Interface`}
@@ -259,7 +259,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
             )}
 
             {/* Screens Gallery Rail */}
-            <div className="w-full my-6 rounded-2xl overflow-hidden border border-white/10 bg-[#08100a]/80 backdrop-blur-md">
+            <div className="w-full my-6 rounded-2xl overflow-hidden border border-line bg-surface">
               <div className="overflow-x-auto pb-6 pt-6 px-4 sm:px-6 flex gap-6 snap-x snap-proximity scrollbar-none touch-swipe-rail touch-pan-x touch-pan-y overscroll-x-contain">
                 {product.screens.map((screen, sIdx) => {
                   const isWide =
@@ -274,10 +274,10 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                     <div
                       key={sIdx}
                       className={`snap-center shrink-0 flex flex-col ${
-                        isWide ? 'w-[320px] sm:w-[460px]' : 'w-[240px] sm:w-[280px]'
+                        isWide ? 'w-[82vw] max-w-[320px] sm:w-[460px]' : 'w-[72vw] max-w-[260px] sm:w-[280px]'
                       }`}
                     >
-                      <div className="rounded-2xl overflow-hidden border border-white/20 bg-black/70 shadow-xl p-2 mb-3 transition-transform hover:scale-[1.01]">
+                      <div className="rounded-2xl overflow-hidden border border-line bg-white shadow-sm p-2 mb-3 transition-transform hover:scale-[1.01]">
                         <img
                           src={`/projects/${product.slug}/${screen.file}`}
                           alt={screen.caption}
@@ -299,13 +299,13 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
         )}
 
         {/* Where This Stands (Honest Transparency Box) */}
-        <section className="mb-16 sm:mb-24 rounded-3xl bg-surface/90 border border-white/15 p-6 sm:p-8 relative overflow-hidden">
+        <section className="mb-16 sm:mb-24 rounded-3xl bg-surface border border-line p-6 sm:p-8 relative overflow-hidden">
           <div className="max-w-3xl space-y-4">
             <div className="inline-flex items-center gap-2 text-xs font-mono text-primary uppercase tracking-wider">
               <ShieldCheck className="w-4 h-4 text-primary" />
               <span>Where this stands</span>
             </div>
-            <h3 className="font-display font-bold text-xl sm:text-2xl text-white">
+            <h3 className="font-display font-bold text-xl sm:text-2xl text-text">
               Current state &amp; scope
             </h3>
 
@@ -325,13 +325,13 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
               </div>
 
               <div>
-                <h4 className="text-xs font-mono uppercase text-amber-300 mb-2 flex items-center gap-1.5">
+                <h4 className="text-xs font-mono uppercase text-amber-700 mb-2 flex items-center gap-1.5">
                   <AlertCircle className="w-3.5 h-3.5" /> Not Included Yet
                 </h4>
                 <ul className="space-y-1.5 text-xs text-text-muted">
                   {product.notIncludedYet.map((item, i) => (
                     <li key={i} className="flex items-start gap-1.5">
-                      <span className="text-amber-400">•</span>
+                      <span className="text-amber-600">•</span>
                       <span>{item}</span>
                     </li>
                   ))}
@@ -341,7 +341,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
 
             {/* Caveats & Attribution Lines */}
             {(product.caveat || product.attribution) && (
-              <div className="pt-4 border-t border-white/10 text-xs font-mono text-text-muted/70 space-y-1">
+              <div className="pt-4 border-t border-line text-xs font-mono text-text-muted space-y-1">
                 {product.caveat && <p>Notice: {product.caveat}</p>}
                 {product.attribution && <p>{product.attribution}</p>}
               </div>
@@ -350,56 +350,58 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
         </section>
 
         {/* Next Product Carousel & CTA */}
-        <section className="pt-10 border-t border-white/10">
+        <section className="pt-10 border-t border-line">
           <div className="text-xs font-mono uppercase text-text-muted tracking-widest mb-6">
             Explore more products
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-12">
             {otherProducts.map((p) => (
-              <div
+              <button
+                type="button"
                 key={p.slug}
                 onClick={() => onNavigateProduct(p.slug)}
-                className="cursor-target group rounded-2xl bg-surface/70 border border-white/10 hover:border-primary/40 p-5 flex items-center justify-between transition-all"
+                className="cursor-target group rounded-2xl bg-surface border border-line hover:border-primary/45 p-5 flex items-center justify-between text-left transition-all cursor-pointer min-h-[44px]"
                 data-cursor-label="View"
               >
-                <div>
+                <div className="min-w-0">
                   <span className="text-[10px] font-mono text-primary uppercase">{p.category}</span>
-                  <h4 className="font-display font-bold text-lg text-white group-hover:text-primary transition-colors mt-0.5">
+                  <h4 className="font-display font-bold text-lg text-text group-hover:text-primary transition-colors mt-0.5 truncate">
                     {p.name}
                   </h4>
                   <p className="text-xs text-text-muted mt-1 line-clamp-1">{p.oneLine}</p>
                 </div>
-                <div className="w-9 h-9 rounded-full bg-white/5 group-hover:bg-primary/20 flex items-center justify-center text-text-muted group-hover:text-primary transition-colors shrink-0 ml-3">
+                <div className="w-10 h-10 rounded-full bg-surface-2 group-hover:bg-primary/15 flex items-center justify-center text-text-muted group-hover:text-primary transition-colors shrink-0 ml-3">
                   <ChevronRight className="w-5 h-5" />
                 </div>
-              </div>
+              </button>
             ))}
           </div>
 
           {/* Closing Dual CTA */}
-          <div className="p-8 rounded-3xl bg-gradient-to-r from-surface2 via-surface to-bg border border-white/15 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+          <div className="p-6 sm:p-8 rounded-3xl bg-surface border border-line flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
             <div>
-              <h3 className="font-display font-bold text-xl sm:text-2xl text-white">
+              <h3 className="font-display font-bold text-xl sm:text-2xl text-text">
                 Need something like this built for your business?
               </h3>
               <p className="text-sm text-text-muted mt-1">
                 We configure ready-built modules or deliver custom engineering.
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
               <a
                 href={inquiryUrl}
                 onClick={(e) => { e.preventDefault(); openEmailInquiry({ source: `Product Detail: ${product.name}` }); }}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="cursor-target inline-flex items-center gap-1.5 px-6 py-3 rounded-full bg-primary text-primary-ink font-display font-bold text-sm shadow-[0_0_20px_rgba(56, 189, 248,0.35)] hover:brightness-110 transition-all"
+                className="cursor-target inline-flex items-center gap-1.5 min-h-[44px] px-6 py-3 rounded-full bg-primary text-primary-ink font-display font-bold text-sm shadow-sm hover:brightness-110 transition-all"
               >
                 <span>Discuss a project</span>
                 <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
               </a>
               <button
+                type="button"
                 onClick={onBack}
-                className="cursor-target inline-flex items-center gap-1.5 px-5 py-3 rounded-full bg-white/5 hover:bg-white/10 text-sm font-display font-semibold text-white border border-white/10 transition-colors"
+                className="cursor-target inline-flex items-center gap-1.5 min-h-[44px] px-5 py-3 rounded-full bg-white hover:bg-surface-2 text-sm font-display font-semibold text-text border border-line transition-colors cursor-pointer"
               >
                 <span>All products</span>
               </button>

@@ -270,7 +270,7 @@ export function MorphingNav({
                         if (latest.current) close();
                       }
                     }}
-                    className="flex h-10 touch-manipulation items-center rounded-[10px] px-2.5 text-sm whitespace-nowrap text-muted-foreground hover:text-foreground outline-hidden transition-[scale,color,background-color] duration-150 ease-out select-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-foreground active:scale-[0.96] sm:px-3"
+                    className="flex min-h-[44px] touch-manipulation items-center rounded-[10px] px-2.5 text-sm whitespace-nowrap text-muted-foreground hover:text-foreground outline-hidden transition-[scale,color,background-color] duration-150 ease-out select-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-foreground active:scale-[0.96] sm:px-3"
                   >
                     {section.label}
                   </a>
@@ -312,7 +312,7 @@ export function MorphingNav({
                   }}
                   onKeyDown={(e) => onTriggerKeyDown(index, e)}
                   className={cn(
-                    "flex h-10 touch-manipulation items-center gap-1 rounded-[10px] px-2.5 text-sm whitespace-nowrap outline-hidden transition-[scale,color,background-color] duration-150 ease-out select-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-foreground active:scale-[0.96] motion-reduce:transition-[color,background-color] sm:px-3",
+                    "flex min-h-[44px] touch-manipulation items-center gap-1 rounded-[10px] px-2.5 text-sm whitespace-nowrap outline-hidden transition-[scale,color,background-color] duration-150 ease-out select-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-foreground active:scale-[0.96] motion-reduce:transition-[color,background-color] sm:px-3",
                     on
                       ? "bg-muted text-foreground"
                       : "text-muted-foreground hover:text-foreground",

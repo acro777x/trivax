@@ -49,7 +49,7 @@ export const KaviroxServices: React.FC = () => {
                     </div>
                     <a
                       href={`/discuss?service=${encodeURIComponent(service.title)}`}
-                      className="inline-flex items-center gap-1 text-[11px] font-mono text-primary hover:underline"
+                      className="inline-flex items-center gap-1 min-h-[44px] px-2 -mr-2 text-xs font-mono text-primary hover:underline"
                     >
                       <span>Discuss</span>
                       <ArrowUpRight className="w-3 h-3" />
@@ -59,7 +59,7 @@ export const KaviroxServices: React.FC = () => {
                   <h3 className="font-display font-bold text-base text-text leading-snug mb-1.5">
                     {service.title}
                   </h3>
-                  <p className="text-xs text-text-muted leading-relaxed line-clamp-2 mb-3">
+                  <p className="text-sm text-text-muted leading-relaxed line-clamp-2 mb-3">
                     {service.tagline}
                   </p>
 
@@ -93,7 +93,7 @@ export const KaviroxServices: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => toggleExpand(service.id)}
-                    className="inline-flex items-center gap-1 text-[11px] font-mono text-text-muted hover:text-primary shrink-0 cursor-pointer"
+                    className="inline-flex items-center gap-1 min-h-[44px] px-2 -mr-2 text-xs font-mono text-text-muted hover:text-primary shrink-0 cursor-pointer"
                   >
                     <span>{isExpanded ? 'Less' : `${service.deliverables.length} deliverables`}</span>
                     <ChevronDown

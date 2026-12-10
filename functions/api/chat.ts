@@ -151,9 +151,10 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     );
   }
 
-  const recentMessages = messages.slice(-10);
+  // Strip client-supplied system messages so clients cannot override the server prompt.
+  const recentMessages = messages.slice(-10).filter((msg: any) => msg && msg.role !== "system");
   const sanitizedMessages = recentMessages.map((msg: any) => {
-    const role = msg.role === "system" || msg.role === "assistant" ? msg.role : "user";
+    const role = msg.role === "assistant" ? "assistant" : "user";
     return {
       role,
       content: sanitizeInputText(msg.content)

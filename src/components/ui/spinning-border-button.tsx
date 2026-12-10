@@ -25,7 +25,7 @@ export const SpinningBorderButton = React.forwardRef<
       <span className="absolute inset-0 rounded-full bg-[#0D8A4E]/45 transition-opacity duration-300 group-hover:opacity-0" />
 
       {/* Crisp White Button Surface & Content */}
-      <span className="flex items-center justify-center gap-2 uppercase transition-colors duration-300 group-hover:text-primary text-xs font-semibold text-text tracking-widest bg-gradient-to-b from-white to-[#F4F7F4] w-full h-full rounded-full pt-2.5 pr-6 pb-2.5 pl-6 relative shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] whitespace-nowrap">
+      <span className="flex items-center justify-center gap-2 uppercase transition-colors duration-300 group-hover:text-primary text-xs font-semibold text-text tracking-widest bg-gradient-to-b from-white to-[#F4F7F4] w-full min-h-[44px] rounded-full py-3 px-6 relative shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] whitespace-nowrap">
         <span className="relative z-10">{children}</span>
         <svg
           xmlns="http://www.w3.org/2000/svg"

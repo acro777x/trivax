@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { MorphingNav, NavSection } from '@/components/ui/xevrion-morphing-nav';
-import { Logo, LogoMark } from '@/shared/components/logo';
+import { Logo } from '@/shared/components/logo';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 
 const NAV_SECTIONS: NavSection[] = [
   {
@@ -33,7 +34,9 @@ const NAV_SECTIONS: NavSection[] = [
         title: 'Guided CX & Discovery',
         description: 'Product finders & recommendations',
         href: '/discuss?service=Guided%20CX%20%26%20Discovery',
-        icon: <path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1" />,
+        icon: (
+          <path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1" />
+        ),
       },
       {
         title: 'WhatsApp Automation',
@@ -288,25 +291,143 @@ const NAV_SECTIONS: NavSection[] = [
   },
 ];
 
+const MOBILE_LINKS = [
+  { label: 'Home', href: '/' },
+  { label: 'Services', href: '/#services' },
+  { label: 'Portfolio', href: '/portfolio' },
+  { label: 'Process', href: '/#process' },
+  { label: 'About Kavirox', href: '/#about' },
+];
+
 export const KaviroxHeader: React.FC = () => {
+  const [isTabletOrDesktop, setIsTabletOrDesktop] = useState(true);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+
+  useEffect(() => {
+    const checkWidth = () => {
+      const wide = window.innerWidth >= 768;
+      setIsTabletOrDesktop(wide);
+      if (wide) setDrawerOpen(false);
+    };
+    checkWidth();
+    window.addEventListener('resize', checkWidth, { passive: true });
+    return () => window.removeEventListener('resize', checkWidth);
+  }, []);
+
+  useEffect(() => {
+    if (!drawerOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setDrawerOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [drawerOpen]);
+
+  if (isTabletOrDesktop) {
+    return (
+      <header className="fixed top-4 left-1/2 -translate-x-1/2 z-40 w-[min(760px,94vw)] flex justify-center">
+        <MorphingNav
+          sections={NAV_SECTIONS}
+          label="Primary navigation"
+          className="w-full"
+          brand={<Logo size="sm" showDescriptor={false} href="/" />}
+        />
+      </header>
+    );
+  }
+
   return (
-    <header className="fixed top-4 left-1/2 -translate-x-1/2 z-40 w-[min(760px,94vw)] flex justify-center">
-      <MorphingNav
-        sections={NAV_SECTIONS}
-        label="Primary navigation"
-        className="w-full"
-        brand={
-          <>
-            <span className="hidden sm:inline-flex">
-              <Logo size="sm" showDescriptor={false} href="/" />
-            </span>
-            <a href="/" aria-label="Kavirox Home" className="inline-flex sm:hidden">
-              <LogoMark size={24} />
-            </a>
-          </>
-        }
+    <>
+      {/* Mobile Sticky Frosted Bar */}
+      <header className="fixed top-3 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-24px)] max-w-[440px]">
+        <div className="flex items-center justify-between rounded-2xl bg-white/90 backdrop-blur-xl border border-line shadow-[0_8px_24px_rgba(10,13,10,0.08)] px-3.5 py-2">
+          <Logo size="sm" showDescriptor={false} href="/" onClick={() => setDrawerOpen(false)} />
+
+          <button
+            type="button"
+            aria-label={drawerOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={drawerOpen}
+            aria-controls="mobile-nav-drawer"
+            onClick={() => setDrawerOpen((prev) => !prev)}
+            className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-surface border border-line text-text hover:text-primary active:scale-95 transition-all cursor-pointer"
+          >
+            {drawerOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
+      </header>
+
+      {/* Backdrop */}
+      <div
+        aria-hidden="true"
+        onClick={() => setDrawerOpen(false)}
+        className={`fixed inset-0 z-40 bg-black/30 backdrop-blur-xs transition-opacity duration-200 ${
+          drawerOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        }`}
       />
-    </header>
+
+      {/* Thumb-friendly Slide-In Drawer */}
+      <nav
+        id="mobile-nav-drawer"
+        aria-label="Mobile navigation"
+        className={`fixed top-0 right-0 z-50 h-[100dvh] w-[min(86vw,340px)] bg-white border-l border-line shadow-2xl flex flex-col justify-between p-6 pt-5 transition-transform duration-300 ease-out ${
+          drawerOpen ? 'translate-x-0' : 'translate-x-full'
+        }`}
+        style={{
+          paddingTop: 'max(1.25rem, env(safe-area-inset-top))',
+          paddingBottom: 'max(1.5rem, env(safe-area-inset-bottom))',
+        }}
+      >
+        <div>
+          <div className="flex items-center justify-between pb-4 mb-4 border-b border-line">
+            <Logo size="sm" showDescriptor={false} href="/" onClick={() => setDrawerOpen(false)} />
+            <button
+              type="button"
+              aria-label="Close navigation menu"
+              onClick={() => setDrawerOpen(false)}
+              className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-surface border border-line text-text hover:text-primary cursor-pointer"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+
+          <ul className="space-y-1.5">
+            {MOBILE_LINKS.map((item, idx) => (
+              <li key={item.label}>
+                <a
+                  href={item.href}
+                  onClick={() => setDrawerOpen(false)}
+                  className="flex items-center justify-between min-h-[48px] px-3.5 py-2.5 rounded-xl text-base font-display font-semibold text-text hover:bg-surface hover:text-primary active:bg-surface-2 transition-colors"
+                >
+                  <span>{item.label}</span>
+                  <span className="font-mono text-xs text-moss">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="pt-5 border-t border-line space-y-3">
+          <a
+            href="/discuss"
+            onClick={() => setDrawerOpen(false)}
+            className="flex items-center justify-center gap-2 w-full min-h-[48px] rounded-xl bg-primary text-primary-ink font-display font-bold text-base hover:brightness-110 active:scale-[0.98] transition-all"
+          >
+            <span>Discuss a Project</span>
+            <ArrowUpRight className="w-4 h-4" />
+          </a>
+          <p className="text-center font-mono text-xs text-text-muted">
+            info@kavirox.space
+          </p>
+        </div>
+      </nav>
+    </>
   );
 };
 
