@@ -68,16 +68,16 @@ export const TechMarquee: React.FC = () => {
             hoverSpeed={0}
             scaleOnHover={true}
             labels="hover"
-            muted={0.55}
+            muted={0}
             ariaLabel="Technologies and platforms engineered by Kavirox"
-            className="text-text-muted hover:text-primary"
+            className="text-primary"
           />
         ) : (
           <div className="animate-marquee-css items-center gap-10 py-1" aria-label="Technologies and platforms engineered by Kavirox">
             {[...techLogos, ...techLogos].map((item, idx) => (
               <div
                 key={idx}
-                className="flex items-center gap-2.5 text-text-muted opacity-60 hover:opacity-100 hover:text-primary shrink-0 font-mono text-xs transition-opacity"
+                className="flex items-center gap-2.5 text-primary shrink-0 font-mono text-xs"
               >
                 <span className="w-6 h-6 flex items-center justify-center">{item.node}</span>
                 <span>{item.title}</span>

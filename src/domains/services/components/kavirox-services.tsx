@@ -12,7 +12,7 @@ export const KaviroxServices: React.FC = () => {
   return (
     <section
       id="services"
-      className="relative w-full py-14 sm:py-20 bg-bg border-b border-line"
+      className="relative w-full py-14 sm:py-20 bg-bg border-b border-line scroll-mt-24"
       aria-label="Kavirox Core Services"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-12">

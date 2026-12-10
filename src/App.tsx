@@ -61,15 +61,20 @@ export function App() {
       const hash = path.includes('#') ? '#' + path.split('#')[1] : '';
       window.history.pushState({}, '', (basePath || '') + '/' + hash);
       setCurrentPath((basePath || '') + '/');
-      setTimeout(() => {
-        const id = hash.replace(/^#/, '');
+      // Ensure body scroll isn't locked by a closing mobile drawer
+      document.body.style.overflow = '';
+      const id = hash.replace(/^#/, '');
+      const scrollToTarget = (attempt = 0) => {
         const el = document.getElementById(id);
         const lenis = (window as any).__lenis;
         if (el) {
-          if (lenis) lenis.scrollTo(el, { duration: 1.1 });
-          else el.scrollIntoView({ behavior: 'smooth' });
+          if (lenis) lenis.scrollTo(el, { duration: 1.0 });
+          else el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else if (attempt < 12) {
+          setTimeout(() => scrollToTarget(attempt + 1), 50);
         }
-      }, 50);
+      };
+      setTimeout(() => scrollToTarget(0), 60);
       return;
     }
 
@@ -149,12 +154,7 @@ export function App() {
       } else if (href.includes('/products/')) {
         e.preventDefault();
         navigateTo(href);
-      } else if (
-        href.startsWith('/#') &&
-        (currentPath.includes('/products/') ||
-          currentPath.includes('/portfolio') ||
-          currentPath.includes('/discuss'))
-      ) {
+      } else if (href.startsWith('/#') || href.startsWith('#')) {
         e.preventDefault();
         navigateTo(href);
       }
