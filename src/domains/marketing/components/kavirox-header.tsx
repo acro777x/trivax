@@ -1,191 +1,312 @@
-import React, { useEffect, useState } from 'react';
-import GlassSurface from '@/components/ui/GlassSurface';
-import GooeyNav, { GooeyNavItem } from '@/components/ui/GooeyNav';
-import StaggeredMenu, { StaggeredMenuItem } from '@/components/ui/StaggeredMenu';
-import { Logo } from '@/shared/components/logo';
-import { getInquiryActionUrl, openEmailInquiry } from '@/shared/lib/email-inquiry';
-import { ArrowUpRight } from 'lucide-react';
+import React from 'react';
+import { MorphingNav, NavSection } from '@/components/ui/xevrion-morphing-nav';
+import { Logo, LogoMark } from '@/shared/components/logo';
 
-const NAV_ITEMS: GooeyNavItem[] = [
-  { label: 'Home', href: '#top' },
-  { label: 'Products', href: '#products' },
-  { label: 'Services', href: '#services' },
-  { label: 'Solutions', href: '#solutions' },
-  { label: 'Process', href: '#process' },
-  { label: 'FAQ', href: '#faq' },
-  { label: 'Contact', href: '#contact' },
-];
-
-const MOBILE_MENU_ITEMS: StaggeredMenuItem[] = [
-  { label: 'Home', ariaLabel: 'Jump to top of page', link: '#top' },
-  { label: 'Products', ariaLabel: 'Jump to products', link: '#products' },
-  { label: 'Services', ariaLabel: 'Jump to services', link: '#services' },
-  { label: 'Solutions', ariaLabel: 'Jump to solutions and ways to work with us', link: '#solutions' },
-  { label: 'Process', ariaLabel: 'Jump to process and capabilities', link: '#process' },
-  { label: 'FAQ', ariaLabel: 'Jump to frequently asked questions', link: '#faq' },
-  { label: 'Contact', ariaLabel: 'Jump to contact', link: '#contact' },
+const NAV_SECTIONS: NavSection[] = [
   {
-    label: 'Discuss a project',
-    ariaLabel: 'Open pre-written inquiry email',
-    link: getInquiryActionUrl({ source: 'Mobile Menu' }),
+    label: 'Home',
+    href: '/',
+    links: [],
+  },
+  {
+    label: 'Services',
+    columns: 2,
+    links: [
+      {
+        title: 'E-Commerce & Store UX',
+        description: 'Storefronts, product pages & bundles',
+        href: '/discuss?service=E-Commerce%20%26%20Store%20UX',
+        icon: (
+          <>
+            <path d="M6 7h12l-1 12H7L6 7Z" />
+            <path d="M9 7a3 3 0 0 1 6 0" />
+          </>
+        ),
+      },
+      {
+        title: 'Website & Performance',
+        description: 'Fast, SEO-ready React & Next.js sites',
+        href: '/discuss?service=Website%20%26%20Performance',
+        icon: <path d="m8 8-4 4 4 4M16 8l4 4-4 4M13 6l-2 12" />,
+      },
+      {
+        title: 'Guided CX & Discovery',
+        description: 'Product finders & recommendations',
+        href: '/discuss?service=Guided%20CX%20%26%20Discovery',
+        icon: <path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1" />,
+      },
+      {
+        title: 'WhatsApp Automation',
+        description: 'Order updates & conversational sales',
+        href: '/discuss?service=WhatsApp%20Automation',
+        icon: <path d="M4.5 18.5v-11a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-9Z" />,
+      },
+      {
+        title: 'Email & Retention',
+        description: 'Lifecycle flows & cart recovery',
+        href: '/discuss?service=Email%20%26%20Retention',
+        icon: (
+          <>
+            <rect x="3.5" y="5.5" width="17" height="13" rx="2" />
+            <path d="m4 6 8 6 8-6" />
+          </>
+        ),
+      },
+      {
+        title: 'Payments & Checkout',
+        description: 'Razorpay, UPI & COD verification',
+        href: '/discuss?service=Payments%20%26%20Checkout',
+        icon: (
+          <>
+            <rect x="3.5" y="5.5" width="17" height="13" rx="2" />
+            <path d="M3.5 9.5h17M7 14.5h3" />
+          </>
+        ),
+      },
+      {
+        title: 'Analytics & Tracking',
+        description: 'GA4, Meta CAPI & funnel reporting',
+        href: '/discuss?service=Analytics%20%26%20Tracking',
+        icon: <path d="M4.5 19.5v-6M9.5 19.5v-10M14.5 19.5v-7M19.5 19.5V5.5" />,
+      },
+      {
+        title: 'Technical SEO & Schema',
+        description: 'Indexation, speed & structured data',
+        href: '/discuss?service=Technical%20SEO%20%26%20Schema',
+        icon: (
+          <>
+            <circle cx="11" cy="11" r="6" />
+            <path d="m20 20-4.2-4.2" />
+          </>
+        ),
+      },
+      {
+        title: 'AI & RAG Chatbots',
+        description: 'Brand-grounded assistants & handoff',
+        href: '/discuss?service=AI%20%26%20RAG%20Chatbots',
+        icon: <path d="M13 3.5 5.5 13.5H12l-1 7 7.5-10H12Z" />,
+      },
+      {
+        title: 'SaaS & Product Build',
+        description: 'End-to-end web & mobile apps',
+        href: '/discuss?service=SaaS%20%26%20Product%20Build',
+        icon: (
+          <>
+            <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" />
+            <rect x="13.5" y="3.5" width="7" height="7" rx="1.5" />
+            <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" />
+            <rect x="13.5" y="13.5" width="7" height="7" rx="1.5" />
+          </>
+        ),
+      },
+      {
+        title: 'Cloud & DevOps',
+        description: 'Hosting, CI/CD, DNS & uptime',
+        href: '/discuss?service=Cloud%20%26%20DevOps',
+        icon: (
+          <>
+            <ellipse cx="12" cy="6.5" rx="7" ry="3" />
+            <path d="M5 6.5v11c0 1.66 3.13 3 7 3s7-1.34 7-3v-11M5 12c0 1.66 3.13 3 7 3s7-1.34 7-3" />
+          </>
+        ),
+      },
+      {
+        title: 'Cybersecurity & VAPT',
+        description: 'Access governance & security audits',
+        href: '/discuss?service=Cybersecurity%20%26%20VAPT',
+        icon: <path d="M12 3.5 5 6v5.5c0 4.2 3 7.6 7 9 4-1.4 7-4.8 7-9V6Z" />,
+      },
+      {
+        title: 'Custom APIs & Webhooks',
+        description: 'ERP, CRM & payment integrations',
+        href: '/discuss?service=Custom%20APIs%20%26%20Webhooks',
+        icon: <path d="M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4" />,
+      },
+      {
+        title: 'UI/UX & Design Systems',
+        description: 'Accessible interfaces & prototypes',
+        href: '/discuss?service=UI%2FUX%20%26%20Design%20Systems',
+        icon: (
+          <>
+            <rect x="5" y="4" width="14" height="16" rx="2" />
+            <path d="M9 8h6M9 12h6M9 16h4" />
+          </>
+        ),
+      },
+    ],
+  },
+  {
+    label: 'Company',
+    columns: 1,
+    links: [
+      {
+        title: 'About Kavirox',
+        description: 'Incubated at AIC-GBU, Greater Noida',
+        href: '/#about',
+        icon: (
+          <>
+            <path d="M4.5 20.5v-15h9v15M13.5 9.5h6v11M3 20.5h18" />
+            <path d="M7.5 9h3M7.5 12.5h3M7.5 16h3M16.5 13h.01M16.5 16.5h.01" />
+          </>
+        ),
+      },
+      {
+        title: 'Our Philosophy',
+        description: 'Useful products, practical engineering',
+        href: '/#about',
+        icon: <path d="M12 3.5 5 6v5.5c0 4.2 3 7.6 7 9 4-1.4 7-4.8 7-9V6Z" />,
+      },
+      {
+        title: 'Start a Conversation',
+        description: 'Tell us what you want to build',
+        href: '/discuss',
+        icon: (
+          <>
+            <rect x="3.5" y="5.5" width="17" height="13" rx="2" />
+            <path d="m4 6 8 6 8-6" />
+          </>
+        ),
+      },
+    ],
+  },
+  {
+    label: 'Portfolio',
+    columns: 2,
+    links: [
+      {
+        title: 'All Portfolio (7)',
+        description: 'View every product and project',
+        href: '/portfolio',
+        icon: (
+          <>
+            <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" />
+            <rect x="13.5" y="3.5" width="7" height="7" rx="1.5" />
+            <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" />
+            <rect x="13.5" y="13.5" width="7" height="7" rx="1.5" />
+          </>
+        ),
+      },
+      {
+        title: 'Rakshak Setu',
+        description: 'On-device AI voice scam shield',
+        href: '/products/rakshak-setu',
+        icon: <path d="M12 3.5 5 6v5.5c0 4.2 3 7.6 7 9 4-1.4 7-4.8 7-9V6Z" />,
+      },
+      {
+        title: 'GBU One',
+        description: 'Offline-first university companion',
+        href: '/products/gbu-one',
+        icon: (
+          <>
+            <rect x="6" y="3.5" width="12" height="17" rx="2" />
+            <path d="M10 17.5h4" />
+          </>
+        ),
+      },
+      {
+        title: 'GBU SDMS',
+        description: 'Role-based academic records ERP',
+        href: '/products/gbu-sdms',
+        icon: (
+          <>
+            <ellipse cx="12" cy="6.5" rx="7" ry="3" />
+            <path d="M5 6.5v11c0 1.66 3.13 3 7 3s7-1.34 7-3v-11M5 12c0 1.66 3.13 3 7 3s7-1.34 7-3" />
+          </>
+        ),
+      },
+      {
+        title: 'Study Hub AI',
+        description: 'Syllabus-grounded campus tutor',
+        href: '/products/study-hub',
+        icon: <path d="M4.5 18.5v-11a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-9Z" />,
+      },
+      {
+        title: 'Try-Out',
+        description: 'Virtual fashion try-on studio',
+        href: '/products/try-out',
+        icon: <path d="M13 3.5 5.5 13.5H12l-1 7 7.5-10H12Z" />,
+      },
+    ],
+  },
+  {
+    label: 'Process',
+    columns: 1,
+    links: [
+      {
+        title: 'How a Project Runs',
+        description: 'Six clear steps from discovery to launch',
+        href: '/#process',
+        icon: (
+          <>
+            <circle cx="12" cy="12" r="8.5" />
+            <path d="M12 7.5V12l3 2" />
+          </>
+        ),
+      },
+      {
+        title: 'Architecture & QA',
+        description: 'Cross-device testing and security audits',
+        href: '/#process',
+        icon: <path d="m9 12 2 2 4-4M12 3.5 5 6v5.5c0 4.2 3 7.6 7 9 4-1.4 7-4.8 7-9V6Z" />,
+      },
+      {
+        title: 'Ongoing Support',
+        description: 'Monitoring, updates & SLA care',
+        href: '/#process',
+        icon: <path d="M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4" />,
+      },
+    ],
+  },
+  {
+    label: 'Resources',
+    columns: 1,
+    links: [
+      {
+        title: 'Tech Stack',
+        description: 'Next.js, React, Shopify, Node.js & AI',
+        href: '/#top',
+        icon: <path d="m8 8-4 4 4 4M16 8l4 4-4 4M13 6l-2 12" />,
+      },
+      {
+        title: 'Project Inquiry',
+        description: 'Open the dedicated inquiry page',
+        href: '/discuss',
+        icon: <path d="M5 12h14m-7-7 7 7-7 7" />,
+      },
+      {
+        title: 'Direct Email',
+        description: 'info@kavirox.space',
+        href: 'mailto:info@kavirox.space',
+        icon: (
+          <>
+            <rect x="3.5" y="5.5" width="17" height="13" rx="2" />
+            <path d="m4 6 8 6 8-6" />
+          </>
+        ),
+      },
+    ],
   },
 ];
 
-import { PRODUCTS_DATA } from '@/domains/products/data/products-data';
-
-const PRODUCT_ITEMS: StaggeredMenuItem[] = PRODUCTS_DATA.map((p) => ({
-  label: p.name,
-  link: `/products/${p.slug}`,
-}));
-
-const MOBILE_SOCIALS = [
-  { label: 'LinkedIn', link: 'https://www.linkedin.com/company/kavirox' },
-  { label: 'Instagram', link: 'https://www.instagram.com/kavirox.space' },
-];
-
 export const KaviroxHeader: React.FC = () => {
-  const [isDesktop, setIsDesktop] = useState(false);
-  const [activeSection, setActiveSection] = useState(0);
-  const [isScrolledPastHero, setIsScrolledPastHero] = useState(false);
-  const [isHeaderHidden, setIsHeaderHidden] = useState(false);
-
-  useEffect(() => {
-    const checkWidth = () => {
-      // Per doc 16: Width 900 and up uses desktop pill nav
-      setIsDesktop(window.innerWidth >= 900);
-    };
-
-    checkWidth();
-    window.addEventListener('resize', checkWidth, { passive: true });
-    return () => window.removeEventListener('resize', checkWidth);
-  }, []);
-
-  // Scroll tracking: active section spy
-  useEffect(() => {
-    const sections = ['top', 'products', 'services', 'solutions', 'process', 'faq', 'contact'];
-
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      const scrollPos = currentScrollY + 240;
-
-      // Hero shrink threshold
-      setIsScrolledPastHero(currentScrollY > 400);
-
-      // Section spy
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const el = document.getElementById(sections[i]);
-        if (el && el.offsetTop <= scrollPos) {
-          setActiveSection(i);
-          return;
-        }
-      }
-      setActiveSection(0);
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  if (isDesktop) {
-    return (
-      <header
-        className={`fixed top-4 left-1/2 -translate-x-1/2 z-40 flex items-center justify-center transition-all duration-300 ease-out translate-y-0 opacity-100 ${
-          isScrolledPastHero ? 'scale-[0.96] -translate-y-1' : 'scale-100'
-        }`}
-      >
-        <div className="relative group rounded-full">
-          {/* Specular top-left gradient highlight */}
-          <div
-            className="absolute inset-0 rounded-full pointer-events-none z-30"
-            style={{
-              background: 'linear-gradient(135deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.08) 25%, transparent 50%)',
-              padding: '1px',
-              WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-              WebkitMaskComposite: 'xor',
-              maskComposite: 'exclude',
-            }}
-          />
-
-          <GlassSurface
-            refraction={true}
-            renderer="svg"
-            distortionScale={-28}
-            displace={0.3}
-            backgroundOpacity={0.25}
-            brightness={55}
-            opacity={0.96}
-            blur={18}
-            saturation={1.6}
-            borderWidth={0.08}
-            redOffset={0}
-            greenOffset={10}
-            blueOffset={20}
-            borderRadius={9999}
-            width="auto"
-            height="auto"
-            className="rounded-full shadow-[0_20px_48px_rgba(0,0,0,0.65)] px-3.5 py-1.5 transition-all"
-            style={{
-              background: 'rgba(6, 10, 22, 0.88)',
-              backdropFilter: 'blur(24px) saturate(1.8)',
-              WebkitBackdropFilter: 'blur(24px) saturate(1.8)',
-              boxShadow: 'inset 0 0 0 1px rgba(255, 255, 255, 0.25), 0 20px 48px rgba(0, 0, 0, 0.7)',
-            }}
-          >
-            <div className="flex items-center gap-4 relative z-20">
-              {/* Real Kavirox Logo Lockup */}
-              <div className="pl-1 pr-2">
-                <Logo size="sm" showDescriptor={false} href="#top" />
-              </div>
-
-              {/* Gooey Navigation Links */}
-              <GooeyNav
-                items={NAV_ITEMS}
-                activeIndex={activeSection}
-                frame={false}
-                theme="dark"
-                size="sm"
-                color="rgba(255, 255, 255, 0.85)"
-                activeTextColor="#ffffff"
-                className="text-xs font-mono font-medium"
-              />
-
-              {/* Discuss a project Solid Azure/Cyan CTA */}
-              <a
-                href={getInquiryActionUrl({ source: 'Desktop Navbar' })}
-                onClick={(e) => { e.preventDefault(); openEmailInquiry({ source: 'Desktop Navbar' }); }}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="cursor-target inline-flex items-center gap-1.5 bg-primary text-primary-ink px-4 py-2 rounded-full font-display font-bold text-xs hover:brightness-110 transition-all shadow-[0_0_16px_rgba(56,189,248,0.4)] active:scale-95 ml-1"
-                data-cursor-label="Open"
-              >
-                <span>Discuss a project</span>
-                <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.5]" />
-              </a>
-            </div>
-          </GlassSurface>
-        </div>
-      </header>
-    );
-  }
-
-  // Mobile Floating Frosted Glass Bar + Staggered Menu
   return (
-    <div className="fixed top-0 left-0 w-full z-40 pointer-events-none">
-      <StaggeredMenu
-        position="right"
-        isFixed={true}
-        items={MOBILE_MENU_ITEMS}
-        socialItems={MOBILE_SOCIALS}
-        displaySocials={true}
-        displayItemNumbering={true}
-        logoComponent={<Logo size="sm" showDescriptor={false} href="#top" />}
-        menuButtonColor="#f6f8ff"
-        openMenuButtonColor="#38bdf8"
-        changeMenuColorOnOpen={true}
-        colors={['#060913', '#0a1122', '#1e3fd8']}
-        accentColor="#38bdf8"
+    <header className="fixed top-4 left-1/2 -translate-x-1/2 z-40 w-[min(760px,94vw)] flex justify-center">
+      <MorphingNav
+        sections={NAV_SECTIONS}
+        label="Primary navigation"
+        className="w-full"
+        brand={
+          <>
+            <span className="hidden sm:inline-flex">
+              <Logo size="sm" showDescriptor={false} href="/" />
+            </span>
+            <a href="/" aria-label="Kavirox Home" className="inline-flex sm:hidden">
+              <LogoMark size={24} />
+            </a>
+          </>
+        }
       />
-    </div>
+    </header>
   );
 };
 

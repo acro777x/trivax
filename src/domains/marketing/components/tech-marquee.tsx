@@ -22,18 +22,18 @@ export const TechMarquee: React.FC = () => {
 
   const techLogos: LogoLoopItem[] = useMemo(
     () => [
-      { node: <SiNextdotjs className="w-6 h-6" />, title: 'Next.js', hoverColor: '#38bdf8' },
-      { node: <SiReact className="w-6 h-6" />, title: 'React', hoverColor: '#38bdf8' },
-      { node: <SiTypescript className="w-6 h-6" />, title: 'TypeScript', hoverColor: '#38bdf8' },
-      { node: <SiTailwindcss className="w-6 h-6" />, title: 'Tailwind CSS', hoverColor: '#38bdf8' },
-      { node: <SiNodedotjs className="w-6 h-6" />, title: 'Node.js', hoverColor: '#38bdf8' },
-      { node: <SiShopify className="w-6 h-6" />, title: 'Shopify', hoverColor: '#38bdf8' },
-      { node: <SiVite className="w-6 h-6" />, title: 'Vite', hoverColor: '#38bdf8' },
-      { node: <SiWhatsapp className="w-6 h-6" />, title: 'WhatsApp API', hoverColor: '#38bdf8' },
-      { node: <SiMeta className="w-6 h-6" />, title: 'Meta Cloud API', hoverColor: '#38bdf8' },
-      { node: <SiRazorpay className="w-6 h-6" />, title: 'Razorpay', hoverColor: '#38bdf8' },
-      { node: <SiGoogleanalytics className="w-6 h-6" />, title: 'Google Analytics', hoverColor: '#38bdf8' },
-      { node: <SiN8N className="w-6 h-6" />, title: 'n8n', hoverColor: '#38bdf8' },
+      { node: <SiNextdotjs className="w-6 h-6" />, title: 'Next.js', hoverColor: '#0D8A4E' },
+      { node: <SiReact className="w-6 h-6" />, title: 'React', hoverColor: '#0D8A4E' },
+      { node: <SiTypescript className="w-6 h-6" />, title: 'TypeScript', hoverColor: '#0D8A4E' },
+      { node: <SiTailwindcss className="w-6 h-6" />, title: 'Tailwind CSS', hoverColor: '#0D8A4E' },
+      { node: <SiNodedotjs className="w-6 h-6" />, title: 'Node.js', hoverColor: '#0D8A4E' },
+      { node: <SiShopify className="w-6 h-6" />, title: 'Shopify', hoverColor: '#0D8A4E' },
+      { node: <SiVite className="w-6 h-6" />, title: 'Vite', hoverColor: '#0D8A4E' },
+      { node: <SiWhatsapp className="w-6 h-6" />, title: 'WhatsApp API', hoverColor: '#0D8A4E' },
+      { node: <SiMeta className="w-6 h-6" />, title: 'Meta Cloud API', hoverColor: '#0D8A4E' },
+      { node: <SiRazorpay className="w-6 h-6" />, title: 'Razorpay', hoverColor: '#0D8A4E' },
+      { node: <SiGoogleanalytics className="w-6 h-6" />, title: 'Google Analytics', hoverColor: '#0D8A4E' },
+      { node: <SiN8N className="w-6 h-6" />, title: 'n8n', hoverColor: '#0D8A4E' },
     ],
     []
   );
@@ -70,7 +70,7 @@ export const TechMarquee: React.FC = () => {
             labels="hover"
             muted={0.55}
             ariaLabel="Technologies and platforms engineered by Kavirox"
-            className="text-text-muted hover:text-primary cursor-target"
+            className="text-text-muted hover:text-primary"
           />
         ) : (
           <div className="animate-marquee-css items-center gap-10 py-1" aria-label="Technologies and platforms engineered by Kavirox">

@@ -9,6 +9,8 @@ export interface EmailInquiryOptions {
   modelTitle?: string;
   serviceTitle?: string;
   source?: string;
+  customSubject?: string;
+  customBody?: string;
 }
 
 export const KAVIROX_PRIMARY_EMAIL = "info@kavirox.space";
@@ -18,7 +20,9 @@ export function generateEmailInquiry(options?: EmailInquiryOptions) {
     ? ` — ${options.modelTitle}`
     : "";
 
-  const subject = `Project Inquiry: [Your Brand Name]${modelSuffix} — Kavirox Collaboration`;
+  const subject =
+    options?.customSubject ??
+    `Project Inquiry: [Your Brand Name]${modelSuffix} — Kavirox Collaboration`;
 
   const isModelSelected = (name: string): boolean =>
     Boolean(options?.modelTitle && options.modelTitle.toLowerCase().includes(name.toLowerCase()));
@@ -26,7 +30,9 @@ export function generateEmailInquiry(options?: EmailInquiryOptions) {
   const isServiceSelected = (name: string): boolean =>
     Boolean(options?.serviceTitle && options.serviceTitle.toLowerCase().includes(name.toLowerCase()));
 
-  const body = `Hi Kavirox Team,
+  const body =
+    options?.customBody ??
+    `Hi Kavirox Team,
 
 I would like to explore partnering with Kavirox on a project.
 

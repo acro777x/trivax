@@ -27,3 +27,5 @@ dist/
 scripts/test*.py
 extract.py
 extracted_user_turn10.txt
+
+.vercel

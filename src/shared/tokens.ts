@@ -4,28 +4,29 @@
  */
 
 export const TOKENS = {
-  bg: '#060913',
-  surface: '#0a1122',
-  surface2: '#0f1a30',
-  line: 'rgba(255, 255, 255, 0.10)',
-  text: '#f6f8ff',
-  textMuted: '#94a3b8',
-  primary: '#38bdf8',
-  primaryInk: '#030712',
-  primaryMid: '#1e3fd8',
-  primaryDeep: '#0f172a',
-  brandGradient: 'linear-gradient(135deg, #38bdf8 0%, #1e3fd8 100%)',
+  bg: '#FFFFFF',
+  surface: '#F7F8F7',
+  surface2: '#EEF1EE',
+  line: 'rgba(10, 13, 10, 0.11)',
+  text: '#0A0D0A',
+  textMuted: '#4E5D4B',
+  moss: '#55764C',
+  primary: '#0D8A4E',
+  primaryInk: '#FFFFFF',
+  primaryMid: '#55764C',
+  primaryDeep: '#E6F4EC',
+  brandGradient: 'linear-gradient(135deg, #0D8A4E 0%, #55764C 100%)',
 } as const;
 
 export const ASCII_RAMP = [
-  '#1e3fd8',
-  '#f6f8ff',
-  '#a5d8ff',
-  '#38bdf8',
+  '#FFFFFF',
+  '#E6ECE6',
+  '#6D8F63',
+  '#0D8A4E',
 ] as const;
 
 export const AURORA_COLORS = {
-  color1: TOKENS.primaryMid,
+  color1: TOKENS.moss,
   color2: TOKENS.primary,
 } as const;
 

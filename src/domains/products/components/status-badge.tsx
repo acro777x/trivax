@@ -11,7 +11,6 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({
   type = 'dev',
   className = '',
 }) => {
-  // Safe token colors per 03 / 08 (primary for built, amber-neutral for dev, cyan for pilot, purple for spec)
   const styles = {
     built: {
       bg: 'bg-primary/10',
@@ -19,40 +18,40 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({
       text: 'text-primary',
       dot: 'bg-primary',
     },
-    prototype: {
-      bg: 'bg-primary-mid/15',
-      border: 'border-primary-mid/35',
-      text: 'text-[#8ee042]',
-      dot: 'bg-primary-mid',
-    },
     pilot: {
-      bg: 'bg-emerald-500/10',
-      border: 'border-emerald-500/30',
-      text: 'text-emerald-300',
-      dot: 'bg-emerald-400',
+      bg: 'bg-primary/10',
+      border: 'border-moss/50',
+      text: 'text-primary',
+      dot: 'bg-primary',
+    },
+    prototype: {
+      bg: 'bg-moss/15',
+      border: 'border-moss/45',
+      text: 'text-text',
+      dot: 'bg-moss',
     },
     dev: {
-      bg: 'bg-amber-400/10',
-      border: 'border-amber-400/30',
-      text: 'text-amber-300',
-      dot: 'bg-amber-400',
+      bg: 'bg-surface-2',
+      border: 'border-moss/35',
+      text: 'text-text-muted',
+      dot: 'bg-moss',
     },
     spec: {
-      bg: 'bg-sky-400/10',
-      border: 'border-sky-400/30',
-      text: 'text-sky-300',
-      dot: 'bg-sky-400',
+      bg: 'bg-surface',
+      border: 'border-line',
+      text: 'text-text-muted',
+      dot: 'bg-text-muted',
     },
   }[type] || {
-    bg: 'bg-white/5',
-    border: 'border-white/20',
+    bg: 'bg-surface',
+    border: 'border-line',
     text: 'text-text-muted',
-    dot: 'bg-primary',
+    dot: 'bg-moss',
   };
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-medium border ${styles.bg} ${styles.border} ${styles.text} ${className}`}
+      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-medium whitespace-nowrap border ${styles.bg} ${styles.border} ${styles.text} ${className}`}
     >
       <span className={`w-1.5 h-1.5 rounded-full ${styles.dot}`} />
       <span>{status}</span>

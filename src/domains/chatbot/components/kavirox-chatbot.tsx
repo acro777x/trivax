@@ -629,7 +629,7 @@ export function KaviroxChatbot() {
                             cellSize={4}
                             gap={2}
                             grid={3}
-                            color="#38bdf8"
+                            color="#0D8A4E"
                             showTimer={false}
                             label="Thinking..."
                           />

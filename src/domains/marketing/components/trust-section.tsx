@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import Reveal from '@/components/ui/Reveal';
 import { Building2, MapPin, Layers } from 'lucide-react';
 import { PRODUCTS_DATA } from '@/domains/products/data/products-data';
@@ -9,8 +9,6 @@ import { isQaMode } from '@/shared/hooks/use-device-tier';
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
-
-const Particles = lazy(() => import('@/components/ui/Particles'));
 
 export const TrustSection: React.FC = () => {
   const productCount = PRODUCTS_DATA.length;
@@ -53,49 +51,14 @@ export const TrustSection: React.FC = () => {
       className="relative w-full py-20 sm:py-28 md:py-32 bg-bg border-b border-line overflow-hidden scroll-mt-24 md:scroll-mt-28 isolate"
       aria-label="About Kavirox"
     >
-      {/* Dedicated Original Particles Background for About Kavirox */}
-      <div className="absolute inset-0 pointer-events-none -z-10 overflow-hidden" aria-hidden="true">
-        <Suspense fallback={null}>
-          <Particles
-            particleColors={["#ffffff", "#ffffff", "#ffffff"]}
-            particleCount={200}
-            particleSpread={10}
-            speed={0.1}
-            particleBaseSize={100}
-            glow={0.5}
-            twinkle={0.3}
-            moveParticlesOnHover
-            hoverEffect="parallax"
-            sizeRandomness={1}
-            shape="circle"
-            depthOfField={0}
-            connections={false}
-            connectionDistance={110}
-            particleHoverFactor={1}
-            hoverRadius={140}
-            drift="none"
-            driftSpeed={1}
-            alphaParticles={false}
-            disableRotation={false}
-            cameraDistance={20}
-            variation={0}
-            opacity={1}
-            clickBurst
-            intro
-            lightMode={false}
-          />
-        </Suspense>
-      </div>
-
       <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-12 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Left Column: About Narrative */}
           <div className="lg:col-span-7 space-y-6">
             <Reveal>
-              <div className="inline-flex items-center gap-2 text-xs font-mono text-primary uppercase tracking-widest">
-                <span className="w-4 h-[1px] bg-primary" />
-                <span>About Kavirox</span>
-              </div>
+              <span className="font-mono text-xs text-moss tracking-wide block">
+                03 · About Kavirox
+              </span>
             </Reveal>
 
             <Reveal delayMs={60}>

@@ -1,40 +1,91 @@
-import React, { useState, Suspense, lazy } from 'react';
-import { useDeviceTier } from '@/shared/hooks/use-device-tier';
-import Reveal from '@/components/ui/Reveal';
-import ScrollFloat from '@/components/ui/ScrollFloat';
-import ShineBorder from '@/components/ui/ShineBorder';
-import StatefulButton from '@/components/ui/StatefulButton';
-import { getInquiryWebmailUrl } from '@/shared/lib/email-inquiry';
-import { PRODUCTS_DATA } from '@/domains/products/data/products-data';
-import { ArrowUpRight, Mail } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import FooterSocials from '@/components/ui/FooterSocials';
+import { serviceLines } from '@/domains/services/components/service-data';
+import { getInquiryWebmailUrl, openEmailInquiry } from '@/shared/lib/email-inquiry';
+import { ArrowLeft, Check, Layers, Mail, MapPin, MessageSquare } from 'lucide-react';
 
-const SoftAurora = lazy(() => import('@/components/ui/SoftAurora'));
+interface ContactSectionProps {
+  isStandalonePage?: boolean;
+  initialService?: string | null;
+  onBack?: () => void;
+}
 
-export const ContactSection: React.FC = () => {
-  const tier = useDeviceTier();
-  const isFull = tier === 'full';
+const SERVICE_OPTIONS = [
+  'E-Commerce & Store UX',
+  'Website & Performance',
+  'Guided CX & Discovery',
+  'WhatsApp Automation',
+  'Email & Retention',
+  'Payments & Checkout',
+  'Analytics & Tracking',
+  'Technical SEO & Schema',
+  'AI & RAG Chatbots',
+  'SaaS & Product Build',
+  'Cloud & DevOps',
+  'Cybersecurity & VAPT',
+  'Custom APIs & Webhooks',
+  'UI/UX & Design Systems',
+];
 
-  const [activeTab, setActiveTab] = useState<'project' | 'product'>('project');
+function buildServiceTemplate(serviceName: string): string {
+  if (!serviceName) return '';
+  const lower = serviceName.toLowerCase();
+  const matched = serviceLines.find(
+    (s) =>
+      s.title.toLowerCase() === lower ||
+      s.title.toLowerCase().includes(lower.split('&')[0].trim()) ||
+      lower.includes(s.title.toLowerCase().split('&')[0].trim())
+  );
+
+  if (matched) {
+    const topDeliverables = matched.deliverables.slice(0, 3).map((d) => `- ${d}`).join('\n');
+    return `Service interested in: ${serviceName}\n\nKey areas we want to cover:\n${topDeliverables}\n\nTimeline & current setup:\n`;
+  }
+
+  return `Service interested in: ${serviceName}\n\nWhat we are looking to build or improve:\n\nTarget timeline:\n`;
+}
+
+export const ContactSection: React.FC<ContactSectionProps> = ({
+  isStandalonePage = false,
+  initialService = null,
+  onBack,
+}) => {
+  const [selectedService, setSelectedService] = useState<string>(initialService || '');
   const [formData, setFormData] = useState({
     name: '',
-    contactInfo: '',
-    selectedProduct: PRODUCTS_DATA[0].name,
-    message: '',
+    email: '',
+    phone: '',
+    message: initialService ? buildServiceTemplate(initialService) : '',
   });
-
+  const [attachmentName, setAttachmentName] = useState<string>('');
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'loading' | 'success'>('idle');
+
+  useEffect(() => {
+    if (initialService) {
+      setSelectedService(initialService);
+      setFormData((prev) => ({
+        ...prev,
+        message: buildServiceTemplate(initialService),
+      }));
+    }
+  }, [initialService]);
+
+  const handleServiceChange = (value: string) => {
+    setSelectedService(value);
+    setFormData((prev) => ({
+      ...prev,
+      message: value ? buildServiceTemplate(value) : '',
+    }));
+  };
 
   const validate = () => {
     const newErrors: Record<string, string> = {};
     if (!formData.name.trim()) {
-      newErrors.name = 'Please add your name.';
+      newErrors.name = 'Please enter your name.';
     }
-    if (!formData.contactInfo.trim()) {
-      newErrors.contactInfo = 'Please add an email or phone number.';
-    }
-    if (!formData.message.trim()) {
-      newErrors.message = 'Tell us a little about what you want to build.';
+    if (!formData.email.trim()) {
+      newErrors.email = 'Please enter your email address.';
     }
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -46,27 +97,43 @@ export const ContactSection: React.FC = () => {
 
     setSubmitStatus('loading');
 
-    const subject =
-      activeTab === 'product'
-        ? `Inquiry regarding ${formData.selectedProduct} — Kavirox`
-        : `New Project Inquiry from ${formData.name} — Kavirox`;
+    const subject = selectedService
+      ? `Project Inquiry (${selectedService}) from ${formData.name} — Kavirox`
+      : `New Project Inquiry from ${formData.name} — Kavirox`;
 
-    const bodyContent =
-      activeTab === 'product'
-        ? `Hello Kavirox Team,\n\nI would like to inquire about ${formData.selectedProduct}.\n\nFrom: ${formData.name}\nContact: ${formData.contactInfo}\n\nDetails:\n${formData.message}\n\nLooking forward to discussing scope and deployment.`
-        : `Hello Kavirox Team,\n\nI would like to discuss a project with Kavirox.\n\nFrom: ${formData.name}\nContact: ${formData.contactInfo}\n\nProject Overview:\n${formData.message}\n\nLooking forward to hearing from you.`;
+    const bodyLines = [
+      'Hello Kavirox Team,',
+      '',
+      'I would like to discuss a project with Kavirox.',
+      '',
+      `Name: ${formData.name}`,
+      `Email: ${formData.email}`,
+      formData.phone ? `Phone: ${formData.phone}` : null,
+      selectedService ? `Selected Service: ${selectedService}` : null,
+      attachmentName ? `Attached Requirement File (please attach manually in email): ${attachmentName}` : null,
+      '',
+      'Project Overview:',
+      formData.message || '(No message provided)',
+      '',
+      'Looking forward to hearing from you.',
+    ]
+      .filter((line) => line !== null)
+      .join('\n');
 
     const webmailUrl = getInquiryWebmailUrl({
-      source: activeTab === 'product' ? `Product: ${formData.selectedProduct}` : 'Custom Project Inquiry',
+      source: selectedService ? `Service: ${selectedService}` : 'Discuss a Project Page',
+      customSubject: subject,
+      customBody: bodyLines,
     });
 
     const mailtoUrl = `mailto:info@kavirox.space?subject=${encodeURIComponent(
       subject
-    )}&body=${encodeURIComponent(bodyContent)}`;
+    )}&body=${encodeURIComponent(bodyLines)}`;
 
     setTimeout(() => {
       setSubmitStatus('success');
-      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.innerWidth < 768;
+      const isMobile =
+        /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.innerWidth < 768;
       if (isMobile) {
         window.location.href = mailtoUrl;
       } else {
@@ -79,245 +146,279 @@ export const ContactSection: React.FC = () => {
       setTimeout(() => {
         setSubmitStatus('idle');
       }, 4000);
-    }, 600);
+    }, 350);
   };
+
+  const allOptions = Array.from(
+    new Set([
+      ...SERVICE_OPTIONS,
+      ...serviceLines.map((s) => s.title),
+      ...(selectedService ? [selectedService] : []),
+    ])
+  );
 
   return (
     <section
       id="contact"
-      className="relative w-full py-20 sm:py-28 md:py-32 bg-[#060913] border-b border-line overflow-hidden scroll-mt-24 md:scroll-mt-28 isolate"
-      aria-label="Contact and Inquiries"
+      className={`relative w-full ${isStandalonePage ? 'pt-6 pb-20' : 'py-20 sm:py-28'} bg-bg`}
+      aria-label="Discuss a Project"
     >
-      {/* SoftAurora Ambient Background */}
-      <div className="absolute inset-0 z-0 pointer-events-none opacity-90 overflow-hidden">
-        <Suspense fallback={null}>
-          <SoftAurora
-            speed={0.6}
-            scale={1.2}
-            brightness={1}
-            color1="#c6c6d8"
-            color2="#0033ff"
-            bandHeight={0.51}
-            bandSpread={1.95}
-            enableMouseInteraction={isFull}
-            mouseInfluence={0.25}
-            spectrum={1}
-            colorSpeed={1}
-            noiseFrequency={2.5}
-            noiseAmplitude={2.2}
-            tilt={-14}
-            octaveDecay={0.1}
-            layerOffset={0}
-            clickPulse={true}
-            intro={true}
-            lightMode={false}
-          />
-        </Suspense>
-      </div>
-
-      <div className="max-w-4xl mx-auto px-5 sm:px-8 md:px-12 relative z-10">
-        <Reveal>
-          <div className="text-center space-y-3 mb-10 sm:mb-14">
-            <div className="inline-flex items-center gap-2 font-mono text-xs text-primary uppercase tracking-widest">
-              <span className="w-4 h-[1px] bg-primary" />
-              <span>Contact</span>
-            </div>
-            <h2 className="font-display font-extrabold text-3xl sm:text-5xl md:text-6xl text-text tracking-tight leading-tight">
-              <ScrollFloat effect="float" splitBy="words" animationDuration={0.8} stagger={0.03}>
-                Tell us what you want to build.
-              </ScrollFloat>
-            </h2>
-            <p className="text-text-muted text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
-              Share a few lines. Sending opens a ready-written email in your email app, so you can review it before it goes.
-            </p>
-          </div>
-        </Reveal>
-
-        {/* Path Selection Tabs */}
-        <Reveal delayMs={60}>
-          <div className="flex justify-center mb-8">
-            <div className="inline-flex p-1 rounded-full bg-surface-2 border border-line">
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveTab('project');
-                  setErrors({});
-                }}
-                className={`px-5 py-2 rounded-full text-xs sm:text-sm font-mono font-medium transition-all ${
-                  activeTab === 'project'
-                    ? 'bg-primary text-primary-ink shadow-md font-bold'
-                    : 'text-text-muted hover:text-white'
-                }`}
-              >
-                Discuss a project
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveTab('product');
-                  setErrors({});
-                }}
-                className={`px-5 py-2 rounded-full text-xs sm:text-sm font-mono font-medium transition-all ${
-                  activeTab === 'product'
-                    ? 'bg-primary text-primary-ink shadow-md font-bold'
-                    : 'text-text-muted hover:text-white'
-                }`}
-              >
-                Ask about a product
-              </button>
-            </div>
-          </div>
-        </Reveal>
-
-        <Reveal delayMs={100}>
-          <ShineBorder
-            borderRadius={28}
-            borderWidth={1}
-            duration={10}
-            shineColor={['#1e3fd8', '#38bdf8', '#a5d8ff']}
-            className="shadow-2xl"
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-12">
+        {isStandalonePage && onBack && (
+          <button
+            type="button"
+            onClick={onBack}
+            className="inline-flex items-center gap-2 text-xs font-mono text-text-muted hover:text-primary transition-colors mb-8"
           >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Back to home</span>
+          </button>
+        )}
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+          {/* Left Column: Headline, Trust Pills & Contact Directory */}
+          <div className="lg:col-span-6 space-y-8 pt-2">
+            <div className="space-y-4">
+              <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[42px] text-text tracking-tight leading-[1.15]">
+                Building The Digital Infrastructure Behind{' '}
+                <span className="text-primary">Modern Business</span>
+              </h1>
+              <p className="text-text-muted text-sm sm:text-base leading-relaxed max-w-xl">
+                Have an idea, an existing website that needs work, or a digital product you want to
+                build? Tell us a little about your project. We&apos;ll review your requirements and
+                get back to you with the next steps.
+              </p>
+            </div>
+
+            {/* 3 Trust Pills */}
+            <div className="flex flex-wrap items-center gap-2.5">
+              {[
+                'Free consultation',
+                'NDA on request',
+                'Reply within 1 business day',
+              ].map((item) => (
+                <span
+                  key={item}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface border border-line text-xs font-medium text-text"
+                >
+                  <Check className="w-3.5 h-3.5 text-primary stroke-[2.5]" />
+                  <span>{item}</span>
+                </span>
+              ))}
+            </div>
+
+            {/* Contact Info Directory Rows */}
+            <div className="divide-y divide-line border-t border-line">
+              <a
+                href="mailto:info@kavirox.space"
+                className="flex items-center gap-4 py-4 group transition-colors"
+              >
+                <div className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0">
+                  <Mail className="w-4 h-4" />
+                </div>
+                <div>
+                  <span className="block font-mono text-[10px] uppercase tracking-wider text-text-muted">
+                    Email
+                  </span>
+                  <span className="font-display font-bold text-sm sm:text-base text-text group-hover:text-primary transition-colors">
+                    info@kavirox.space
+                  </span>
+                </div>
+              </a>
+
+              <div className="flex items-center gap-4 py-4">
+                <div className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0">
+                  <MapPin className="w-4 h-4" />
+                </div>
+                <div>
+                  <span className="block font-mono text-[10px] uppercase tracking-wider text-text-muted">
+                    Incubation &amp; Studio
+                  </span>
+                  <span className="font-display font-bold text-sm sm:text-base text-text">
+                    AIC-GBU, Greater Noida
+                  </span>
+                </div>
+              </div>
+
+              <a
+                href="/portfolio"
+                className="flex items-center gap-4 py-4 group transition-colors"
+              >
+                <div className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0">
+                  <Layers className="w-4 h-4" />
+                </div>
+                <div>
+                  <span className="block font-mono text-[10px] uppercase tracking-wider text-text-muted">
+                    Portfolio
+                  </span>
+                  <span className="font-display font-bold text-sm sm:text-base text-text group-hover:text-primary transition-colors">
+                    Explore 7 products &amp; projects
+                  </span>
+                </div>
+              </a>
+
+              <button
+                type="button"
+                onClick={() => openEmailInquiry({ source: 'Discuss a Project Directory' })}
+                className="w-full flex items-center gap-4 py-4 text-left group transition-colors cursor-pointer"
+              >
+                <div className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0">
+                  <MessageSquare className="w-4 h-4" />
+                </div>
+                <div>
+                  <span className="block font-mono text-[10px] uppercase tracking-wider text-text-muted">
+                    Quick Inquiry
+                  </span>
+                  <span className="font-display font-bold text-sm sm:text-base text-text group-hover:text-primary transition-colors">
+                    Message us directly
+                  </span>
+                </div>
+              </button>
+            </div>
+
+            {/* Social Links */}
+            <div className="pt-1">
+              <FooterSocials />
+            </div>
+          </div>
+
+          {/* Right Column: Elevated White Form Card */}
+          <div className="lg:col-span-6">
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="p-6 sm:p-10 md:p-12 space-y-6"
+              className="rounded-2xl bg-white border border-line shadow-[0_18px_50px_rgba(10,13,10,0.06)] p-6 sm:p-10 space-y-5"
             >
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                {/* Name */}
-                <div className="space-y-2">
-                  <label
-                    htmlFor="contact-name"
-                    className="block font-sans text-sm text-text-muted font-medium"
-                  >
-                    Your name
-                  </label>
-                  <input
-                    id="contact-name"
-                    type="text"
-                    placeholder="Your name"
-                    value={formData.name}
-                    onChange={(e) => {
-                      setFormData({ ...formData, name: e.target.value });
-                      if (errors.name) setErrors({ ...errors, name: '' });
-                    }}
-                    className={`cursor-target w-full px-4 py-3 bg-surface-2 border rounded-xl text-sm font-sans text-text placeholder:text-text-muted/40 outline-none transition-colors ${
-                      errors.name ? 'border-red-500/80' : 'border-line focus:border-primary/60'
-                    }`}
-                  />
-                  {errors.name && (
-                    <p className="text-xs text-red-400 font-mono">{errors.name}</p>
-                  )}
-                </div>
-
-                {/* Email or Phone */}
-                <div className="space-y-2">
-                  <label
-                    htmlFor="contact-info"
-                    className="block font-sans text-sm text-text-muted font-medium"
-                  >
-                    Email or phone
-                  </label>
-                  <input
-                    id="contact-info"
-                    type="text"
-                    placeholder="you@company.com or phone"
-                    value={formData.contactInfo}
-                    onChange={(e) => {
-                      setFormData({ ...formData, contactInfo: e.target.value });
-                      if (errors.contactInfo) setErrors({ ...errors, contactInfo: '' });
-                    }}
-                    className={`cursor-target w-full px-4 py-3 bg-surface-2 border rounded-xl text-sm font-sans text-text placeholder:text-text-muted/40 outline-none transition-colors ${
-                      errors.contactInfo ? 'border-red-500/80' : 'border-line focus:border-primary/60'
-                    }`}
-                  />
-                  {errors.contactInfo && (
-                    <p className="text-xs text-red-400 font-mono">{errors.contactInfo}</p>
-                  )}
-                </div>
+              <div className="space-y-1.5 mb-2">
+                <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-text tracking-tight">
+                  Tell Us About Your Project
+                </h2>
+                <p className="text-xs sm:text-sm text-text-muted">
+                  Fill this in and we&apos;ll come back with next steps, a timeline and a ballpark.
+                </p>
               </div>
 
-              {/* Product Select (When in Product Tab) */}
-              {activeTab === 'product' && (
-                <div className="space-y-2">
-                  <label
-                    htmlFor="contact-product"
-                    className="block font-sans text-sm text-text-muted font-medium"
-                  >
-                    Which product?
-                  </label>
-                  <select
-                    id="contact-product"
-                    value={formData.selectedProduct}
-                    onChange={(e) =>
-                      setFormData({ ...formData, selectedProduct: e.target.value })
-                    }
-                    className="cursor-target w-full px-4 py-3 bg-surface-2 border border-line rounded-xl text-sm font-sans text-text outline-none focus:border-primary/60 transition-colors"
-                  >
-                    {PRODUCTS_DATA.map((p) => (
-                      <option key={p.slug} value={p.name} className="bg-[#0b120c] text-white">
-                        {p.name} — {p.category} ({p.status})
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              )}
-
-              {/* Message */}
-              <div className="space-y-2">
-                <label
-                  htmlFor="contact-message"
-                  className="block font-sans text-sm text-text-muted font-medium"
-                >
-                  What are you building?
+              {/* Service Selector (Auto-filled when clicked from Services) */}
+              <div className="space-y-1.5">
+                <label htmlFor="discuss-service" className="block text-xs font-medium text-text">
+                  Service
                 </label>
-                <textarea
-                  id="contact-message"
-                  rows={4}
-                  placeholder={
-                    activeTab === 'product'
-                      ? "Tell us how you plan to use this product, your team size, or specific integration requirements..."
-                      : "A few lines about the problem, who it is for, and what you are looking to build..."
-                  }
-                  value={formData.message}
+                <select
+                  id="discuss-service"
+                  value={selectedService}
+                  onChange={(e) => handleServiceChange(e.target.value)}
+                  className="w-full rounded-lg bg-surface-2 border border-transparent focus:border-primary focus:bg-white px-3.5 py-2.5 text-sm text-text focus:outline-none transition-colors"
+                >
+                  <option value="">Select a service (optional)</option>
+                  {allOptions.map((opt) => (
+                    <option key={opt} value={opt}>
+                      {opt}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Name */}
+              <div className="space-y-1.5">
+                <label htmlFor="discuss-name" className="block text-xs font-medium text-text">
+                  Name<span className="text-primary ml-0.5">*</span>
+                </label>
+                <input
+                  id="discuss-name"
+                  type="text"
+                  value={formData.name}
                   onChange={(e) => {
-                    setFormData({ ...formData, message: e.target.value });
-                    if (errors.message) setErrors({ ...errors, message: '' });
+                    setFormData({ ...formData, name: e.target.value });
+                    if (errors.name) setErrors({ ...errors, name: '' });
                   }}
-                  className={`cursor-target w-full px-4 py-3 bg-surface-2 border rounded-xl text-sm font-sans text-text placeholder:text-text-muted/40 outline-none transition-colors resize-none ${
-                    errors.message ? 'border-red-500/80' : 'border-line focus:border-primary/60'
+                  className={`w-full rounded-lg bg-surface-2 border px-3.5 py-2.5 text-sm text-text focus:outline-none focus:bg-white transition-colors ${
+                    errors.name ? 'border-red-500' : 'border-transparent focus:border-primary'
                   }`}
                 />
-                {errors.message && (
-                  <p className="text-xs text-red-400 font-mono">{errors.message}</p>
-                )}
+                {errors.name && <p className="text-xs text-red-600">{errors.name}</p>}
               </div>
 
-              {/* Submit Button & Disclaimer */}
-              <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <StatefulButton
-                  status={submitStatus}
-                  loadingText="Opening your email..."
-                  successText="Email ready"
-                  className="w-full sm:w-auto text-sm px-8 py-3.5 shadow-[0_0_20px_rgba(56, 189, 248,0.35)]"
-                >
-                  <span>Open the email</span>
-                  <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
-                </StatefulButton>
+              {/* Email */}
+              <div className="space-y-1.5">
+                <label htmlFor="discuss-email" className="block text-xs font-medium text-text">
+                  Email<span className="text-primary ml-0.5">*</span>
+                </label>
+                <input
+                  id="discuss-email"
+                  type="email"
+                  value={formData.email}
+                  onChange={(e) => {
+                    setFormData({ ...formData, email: e.target.value });
+                    if (errors.email) setErrors({ ...errors, email: '' });
+                  }}
+                  className={`w-full rounded-lg bg-surface-2 border px-3.5 py-2.5 text-sm text-text focus:outline-none focus:bg-white transition-colors ${
+                    errors.email ? 'border-red-500' : 'border-transparent focus:border-primary'
+                  }`}
+                />
+                {errors.email && <p className="text-xs text-red-600">{errors.email}</p>}
+              </div>
 
-                <div className="text-center sm:text-right font-mono text-[12px] text-text-muted/80 flex items-center gap-1.5">
-                  <Mail className="w-3.5 h-3.5 text-primary" />
-                  <span>Prefer to write directly? </span>
-                  <a
-                    href="mailto:info@kavirox.space"
-                    className="text-primary hover:underline font-bold"
-                  >
-                    info@kavirox.space
-                  </a>
-                </div>
+              {/* Phone Number */}
+              <div className="space-y-1.5">
+                <label htmlFor="discuss-phone" className="block text-xs font-medium text-text">
+                  Phone Number
+                </label>
+                <input
+                  id="discuss-phone"
+                  type="tel"
+                  value={formData.phone}
+                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                  className="w-full rounded-lg bg-surface-2 border border-transparent focus:border-primary focus:bg-white px-3.5 py-2.5 text-sm text-text focus:outline-none transition-colors"
+                />
+              </div>
+
+              {/* Message */}
+              <div className="space-y-1.5">
+                <label htmlFor="discuss-message" className="block text-xs font-medium text-text">
+                  Message
+                </label>
+                <textarea
+                  id="discuss-message"
+                  rows={5}
+                  value={formData.message}
+                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  className="w-full rounded-lg bg-surface-2 border border-transparent focus:border-primary focus:bg-white px-3.5 py-2.5 text-sm text-text focus:outline-none transition-colors resize-y"
+                />
+              </div>
+
+              {/* Attach Your Requirement */}
+              <div className="space-y-1.5">
+                <label htmlFor="discuss-file" className="block text-xs font-medium text-text">
+                  Attach Your Requirement
+                </label>
+                <input
+                  id="discuss-file"
+                  type="file"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    setAttachmentName(file ? file.name : '');
+                  }}
+                  className="block w-full text-xs text-text-muted file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border file:border-line file:text-xs file:font-medium file:bg-surface file:text-text hover:file:border-primary cursor-pointer"
+                />
+              </div>
+
+              {/* Submit Button */}
+              <div className="pt-2">
+                <button
+                  type="submit"
+                  disabled={submitStatus === 'loading'}
+                  className="inline-flex items-center justify-center rounded-lg bg-primary text-primary-ink font-display font-bold text-sm px-7 py-3 hover:brightness-110 transition-all active:scale-95 disabled:opacity-70 cursor-pointer"
+                >
+                  {submitStatus === 'loading'
+                    ? 'Preparing...'
+                    : submitStatus === 'success'
+                    ? 'Opened email draft'
+                    : 'Submit'}
+                </button>
               </div>
             </form>
-          </ShineBorder>
-        </Reveal>
+          </div>
+        </div>
       </div>
     </section>
   );

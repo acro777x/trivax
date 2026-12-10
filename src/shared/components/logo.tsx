@@ -32,9 +32,9 @@ export const LogoMark: React.FC<LogoMarkProps> = ({
     >
       <defs>
         <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#38bdf8" />
-          <stop offset="45%" stopColor="#2563eb" />
-          <stop offset="100%" stopColor="#1e3fd8" />
+          <stop offset="0%" stopColor="#0D8A4E" />
+          <stop offset="52%" stopColor="#55764C" />
+          <stop offset="100%" stopColor="#2F4B2A" />
         </linearGradient>
         {glow && (
           <filter id={glowId} x="-20%" y="-20%" width="140%" height="140%">
@@ -44,8 +44,8 @@ export const LogoMark: React.FC<LogoMarkProps> = ({
         )}
       </defs>
 
-      {/* Code brackets < > : light (white 80%) on dark backgrounds */}
-      <g className="text-white/80" fill="currentColor">
+      {/* Code brackets < > : dark ink on light backgrounds */}
+      <g className="text-text/80" fill="currentColor">
         {/* Left bracket < */}
         <path d="M 89 238 L 12 303 L 6 317 L 11 330 L 82 389 L 95 394 L 105 386 L 104 369 L 44 318 L 105 262 L 104 244 L 96 238 Z" />
         {/* Right bracket > */}
@@ -98,51 +98,50 @@ export const Logo: React.FC<LogoProps> = ({
   href = '#top',
 }) => {
   const markSizes = {
-    sm: 28,
-    md: 36,
-    lg: 48,
-    xl: 64,
+    sm: 26,
+    md: 34,
+    lg: 44,
+    xl: 60,
   };
 
   const textSizes = {
-    sm: 'text-[15px]',
-    md: 'text-[19px]',
-    lg: 'text-[26px]',
-    xl: 'text-[36px]',
+    sm: 'text-[15px] tracking-[0.01em]',
+    md: 'text-[18px] tracking-[0.01em]',
+    lg: 'text-[24px] tracking-[0.005em]',
+    xl: 'text-[34px] tracking-normal',
   };
 
   const subSizes = {
-    sm: 'text-[8px] tracking-[0.25em]',
-    md: 'text-[9.5px] tracking-[0.3em]',
-    lg: 'text-[12px] tracking-[0.35em]',
-    xl: 'text-[15px] tracking-[0.4em]',
+    sm: 'text-[8.5px] tracking-[0.22em]',
+    md: 'text-[9.5px] tracking-[0.24em]',
+    lg: 'text-[11px] tracking-[0.26em]',
+    xl: 'text-[13px] tracking-[0.28em]',
   };
 
   const currentMarkSize = markSizes[size];
 
   const content = (
     <div
-      className={`inline-flex items-center gap-3 select-none group ${className}`}
+      className={`inline-flex items-center gap-2 select-none group ${className}`}
       onClick={onClick}
     >
       <LogoMark size={currentMarkSize} />
       <div className="flex flex-col justify-center leading-none">
         <div className="flex items-baseline">
           <span
-            className={`font-display font-[800] tracking-[0.04em] text-white transition-colors duration-200 group-hover:text-primary ${textSizes[size]}`}
+            className={`font-display font-extrabold leading-none text-primary transition-colors duration-200 group-hover:brightness-110 ${textSizes[size]}`}
           >
             KAVIROX
           </span>
-          <span className="text-primary font-display font-extrabold ml-[1px]">.</span>
         </div>
-        <div className="flex items-center gap-1.5 mt-0.5">
+        <div className="flex items-center gap-2 mt-[3px]">
           <span
-            className={`font-mono uppercase text-primary font-medium ${subSizes[size]}`}
+            className={`font-sans uppercase leading-none text-moss font-semibold ${subSizes[size]}`}
           >
             SPACE
           </span>
           {showDescriptor && size !== 'sm' && (
-            <span className="hidden sm:inline-block text-[10.5px] font-mono text-text-muted/70 tracking-normal pl-1.5 border-l border-white/10">
+            <span className="hidden sm:inline-block text-[10.5px] font-sans text-text-muted tracking-normal pl-2 border-l border-line">
               Technology • Products • Solutions
             </span>
           )}

@@ -30,7 +30,6 @@ export const KaviroxPreloader: React.FC<KaviroxPreloaderProps> = ({ onComplete }
   const kLowerLegRef = useRef<SVGPathElement>(null);
   const pixelGroupRef = useRef<SVGGElement>(null);
   const lettersRef = useRef<(HTMLSpanElement | null)[]>([]);
-  const dotRef = useRef<HTMLSpanElement>(null);
   const spaceRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -94,9 +93,6 @@ export const KaviroxPreloader: React.FC<KaviroxPreloaderProps> = ({ onComplete }
     if (validLetters.length > 0) {
       gsap.set(validLetters, { opacity: 0, y: 16 });
     }
-    if (dotRef.current) {
-      gsap.set(dotRef.current, { opacity: 0, scale: 0 });
-    }
     if (spaceRef.current) {
       gsap.set(spaceRef.current, { opacity: 0, y: 6 });
     }
@@ -136,11 +132,10 @@ export const KaviroxPreloader: React.FC<KaviroxPreloaderProps> = ({ onComplete }
         duration: 0.35,
         ease: 'power2.out',
       }, '-=0.2')
-      .to([dotRef.current, spaceRef.current], {
+      .to(spaceRef.current, {
         opacity: 1,
         scale: 1,
         y: 0,
-        stagger: 0.08,
         duration: 0.3,
         ease: 'back.out(1.5)',
       }, '-=0.1');
@@ -238,40 +233,40 @@ export const KaviroxPreloader: React.FC<KaviroxPreloaderProps> = ({ onComplete }
       {/* Top half curtain */}
       <div
         ref={topPanelRef}
-        className="absolute top-0 left-0 right-0 h-1/2 bg-[#060913] will-change-transform z-10 border-b border-primary/20"
+        className="absolute top-0 left-0 right-0 h-1/2 bg-white will-change-transform z-10 border-b border-line"
       />
       {/* Bottom half curtain */}
       <div
         ref={bottomPanelRef}
-        className="absolute bottom-0 left-0 right-0 h-1/2 bg-[#060913] will-change-transform z-10 border-t border-primary/20"
+        className="absolute bottom-0 left-0 right-0 h-1/2 bg-white will-change-transform z-10 border-t border-line"
       />
 
-      {/* Central stage with azure-sapphire radial ambiance */}
+      {/* Central stage with soft moss/emerald radial ambiance */}
       <div className="absolute inset-0 z-20 flex flex-col items-center justify-center p-6">
         <div
           ref={logoWrapperRef}
           className="flex flex-col items-center justify-center will-change-transform relative"
         >
           {/* Subtle ambient radial glow */}
-          <div className="absolute -inset-24 bg-gradient-to-r from-[#0f172a]/20 via-[#1e3fd8]/20 to-[#38bdf8]/15 rounded-full blur-3xl pointer-events-none -z-10" />
+          <div className="absolute -inset-24 bg-gradient-to-r from-[#E6F4EC]/40 via-[#6D8F63]/15 to-[#0D8A4E]/15 rounded-full blur-3xl pointer-events-none -z-10" />
 
           {/* Large Mark SVG */}
           <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 760 640"
-            className="w-24 h-20 sm:w-32 sm:h-28 shrink-0 drop-shadow-[0_0_24px_rgba(56,189,248,0.35)]"
+            className="w-24 h-20 sm:w-32 sm:h-28 shrink-0 drop-shadow-[0_4px_16px_rgba(13,138,78,0.18)]"
             fill="none"
           >
             <defs>
               <linearGradient id="preloader-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#38bdf8" />
-                <stop offset="45%" stopColor="#2563eb" />
-                <stop offset="100%" stopColor="#1e3fd8" />
+                <stop offset="0%" stopColor="#0D8A4E" />
+                <stop offset="52%" stopColor="#55764C" />
+                <stop offset="100%" stopColor="#2F4B2A" />
               </linearGradient>
             </defs>
 
             {/* Brackets */}
-            <g fill="#ffffff" fillOpacity="0.85">
+            <g fill="#0A0D0A" fillOpacity="0.82">
               <path
                 ref={leftBracketRef}
                 d="M 89 238 L 12 303 L 6 317 L 11 330 L 82 389 L 95 394 L 105 386 L 104 369 L 44 318 L 105 262 L 104 244 L 96 238 Z"
@@ -323,12 +318,11 @@ export const KaviroxPreloader: React.FC<KaviroxPreloaderProps> = ({ onComplete }
               <span
                 key={idx}
                 ref={(el) => { lettersRef.current[idx] = el; }}
-                className="font-display font-[800] text-2xl sm:text-3xl tracking-[0.05em] text-white"
+                className="font-display font-[800] text-2xl sm:text-3xl tracking-[0.05em] text-primary"
               >
                 {char}
               </span>
             ))}
-            <span ref={dotRef} className="text-primary font-display font-extrabold text-2xl sm:text-3xl ml-0.5">.</span>
           </div>
 
           <div ref={spaceRef} className="font-mono text-[11px] uppercase tracking-[0.35em] text-primary mt-1">

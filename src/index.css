@@ -15,23 +15,31 @@
   --color-line: var(--line);
   --color-text: var(--text);
   --color-text-muted: var(--text-muted);
+  --color-moss: var(--moss);
   --color-primary: var(--primary);
   --color-primary-ink: var(--primary-ink);
   --color-primary-mid: var(--primary-mid);
   --color-primary-deep: var(--primary-deep);
+
+  /* shadcn / MorphingNav semantic token aliases */
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-muted: var(--surface-2);
+  --color-muted-foreground: var(--text-muted);
 }
 
 :root {
-  --bg: #060913;
-  --surface: #0a1122;
-  --surface-2: #0f1a30;
-  --line: rgba(255, 255, 255, 0.10);
-  --text: #f6f8ff;
-  --text-muted: #94a3b8;
-  --primary: #38bdf8;
-  --primary-ink: #030712;
-  --primary-mid: #1e3fd8;
-  --primary-deep: #0f172a;
+  --bg: #FFFFFF;
+  --surface: #F7F8F7;
+  --surface-2: #EEF1EE;
+  --line: rgba(10, 13, 10, 0.11);
+  --text: #0A0D0A;
+  --text-muted: #4E5D4B;
+  --moss: #55764C;
+  --primary: #0D8A4E;
+  --primary-ink: #FFFFFF;
+  --primary-mid: #55764C;
+  --primary-deep: #E6F4EC;
 }
 
 html {
@@ -94,6 +102,12 @@ body {
 }
 
 /* Pure CSS Marquee for Lite Tier / Mobile (Compositor-only 120/144Hz) */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 @keyframes marquee-scroll {
   from {
     transform: translate3d(0, 0, 0);

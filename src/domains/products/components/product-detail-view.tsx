@@ -93,7 +93,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
       className="min-h-screen bg-bg text-text selection:bg-primary/30 selection:text-white relative z-50"
     >
       {/* Sticky Slim Top Bar */}
-      <header className="sticky top-0 z-40 w-full bg-[#060913]/85 backdrop-blur-md border-b border-white/10 px-4 sm:px-8 py-3.5 flex items-center justify-between">
+      <header className="sticky top-0 z-40 w-full bg-white/90 backdrop-blur-md border-b border-line px-4 sm:px-8 py-3.5 flex items-center justify-between">
         <button
           onClick={onBack}
           className="cursor-target inline-flex items-center gap-2 text-sm font-mono text-text-muted hover:text-white transition-colors"

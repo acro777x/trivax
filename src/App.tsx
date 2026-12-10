@@ -3,7 +3,6 @@ import { useDeviceTier } from '@/shared/hooks/use-device-tier';
 import { useLenis } from '@/shared/hooks/use-lenis';
 
 import KaviroxPreloader from '@/components/ui/KaviroxPreloader';
-import TargetCursor from '@/components/ui/TargetCursor';
 import KaviroxHeader from '@/domains/marketing/components/kavirox-header';
 import KaviroxHero from '@/domains/marketing/components/kavirox-hero';
 
@@ -14,17 +13,10 @@ const ProductsSection = lazy(() =>
     default: m.ProductsSection,
   }))
 );
-const WorkWithUsSection = lazy(() =>
-  import('@/domains/marketing/components/work-with-us-section').then((m) => ({
-    default: m.WorkWithUsSection,
-  }))
-);
 const KaviroxServices = lazy(() => import('@/domains/services/components/kavirox-services'));
 const KaviroxCapabilities = lazy(() => import('@/domains/capabilities/components/kavirox-capabilities'));
 const TrustSection = lazy(() => import('@/domains/marketing/components/trust-section'));
-const FaqSection = lazy(() => import('@/domains/marketing/components/faq-section'));
 const ContactSection = lazy(() => import('@/domains/marketing/components/contact-section'));
-const KaviroxChatbot = lazy(() => import('@/domains/chatbot/components/kavirox-chatbot'));
 const KaviroxFooter = lazy(() =>
   import('@/domains/marketing/components/kavirox-footer').then((m) => ({
     default: m.KaviroxFooter,
@@ -45,10 +37,10 @@ export function App() {
   // Preserve scroll position when entering product detail view
   const savedScrollYRef = useRef<number>(0);
 
-  // Lightweight SPA Router for /products/:slug with GitHub Pages subpath compatibility
+  // Lightweight SPA Router for /products/:slug, /portfolio, /discuss
   const [currentPath, setCurrentPath] = useState<string>(() => {
     if (typeof window !== 'undefined') {
-      return window.location.pathname;
+      return window.location.pathname + window.location.search;
     }
     return '/';
   });
@@ -58,7 +50,11 @@ export function App() {
 
     // Determine current sub-base for GitHub Pages (e.g. /trivax or '')
     const pathParts = window.location.pathname.split('/').filter(Boolean);
-    const isRepoSubpath = pathParts.length > 0 && pathParts[0] !== 'products';
+    const isRepoSubpath =
+      pathParts.length > 0 &&
+      pathParts[0] !== 'products' &&
+      pathParts[0] !== 'portfolio' &&
+      pathParts[0] !== 'discuss';
     const basePath = isRepoSubpath ? `/${pathParts[0]}` : '';
 
     if (path.startsWith('/#') || path.startsWith('#')) {
@@ -74,6 +70,26 @@ export function App() {
           else el.scrollIntoView({ behavior: 'smooth' });
         }
       }, 50);
+      return;
+    }
+
+    if (path.startsWith('/discuss') || path.includes('/discuss?')) {
+      savedScrollYRef.current = window.scrollY;
+      const queryIndex = path.indexOf('?');
+      const query = queryIndex !== -1 ? path.slice(queryIndex) : '';
+      const targetUrl = `${basePath}/discuss${query}`;
+      window.history.pushState({}, '', targetUrl);
+      setCurrentPath(targetUrl);
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    if (path === '/portfolio' || path.endsWith('/portfolio')) {
+      savedScrollYRef.current = window.scrollY;
+      const targetUrl = `${basePath}/portfolio`;
+      window.history.pushState({}, '', targetUrl);
+      setCurrentPath(targetUrl);
+      window.scrollTo(0, 0);
       return;
     }
 
@@ -97,7 +113,7 @@ export function App() {
 
   useEffect(() => {
     const handlePopState = () => {
-      const newPath = window.location.pathname;
+      const newPath = window.location.pathname + window.location.search;
       setCurrentPath(newPath);
       if (!newPath.includes('/products/')) {
         setTimeout(() => {
@@ -117,10 +133,28 @@ export function App() {
       const href = anchor.getAttribute('href');
       if (!href) return;
 
-      if (href.includes('/products/')) {
+      if (href === '/') {
+        e.preventDefault();
+        if (cleanPathname !== '/') {
+          navigateTo('/');
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      } else if (href.startsWith('/discuss') || href.includes('/discuss?')) {
         e.preventDefault();
         navigateTo(href);
-      } else if (href.startsWith('/#') && currentPath.includes('/products/')) {
+      } else if (href === '/portfolio' || href.endsWith('/portfolio')) {
+        e.preventDefault();
+        navigateTo('/portfolio');
+      } else if (href.includes('/products/')) {
+        e.preventDefault();
+        navigateTo(href);
+      } else if (
+        href.startsWith('/#') &&
+        (currentPath.includes('/products/') ||
+          currentPath.includes('/portfolio') ||
+          currentPath.includes('/discuss'))
+      ) {
         e.preventDefault();
         navigateTo(href);
       }
@@ -130,31 +164,20 @@ export function App() {
     return () => document.removeEventListener('click', handleGlobalClick);
   }, [currentPath, navigateTo]);
 
-  // Check if current route is product detail
-  const productMatch = currentPath.match(/\/products\/([^/?#]+)/);
+  // Check if current route is product detail, portfolio, or discuss
+  const cleanPathname = currentPath.split('?')[0];
+  const productMatch = cleanPathname.match(/\/products\/([^/?#]+)/);
   const currentProductSlug = productMatch ? productMatch[1] : null;
+  const isPortfolioPage = /\/portfolio\/?$/.test(cleanPathname);
+  const isDiscussPage = /\/discuss\/?$/.test(cleanPathname);
+  const discussServiceParam = isDiscussPage
+    ? new URLSearchParams(currentPath.includes('?') ? currentPath.split('?')[1] : '').get('service')
+    : null;
 
   return (
     <div className="min-h-screen bg-bg text-text font-sans selection:bg-primary/30 selection:text-white relative">
       {/* 0. Optional Short Preloader (max 850ms, session-flagged, reduced-motion safe) */}
       <KaviroxPreloader />
-
-      {/* Target Cursor: Active on all pointer/desktop interfaces */}
-      <TargetCursor
-        targetSelector=".cursor-target"
-        cursorColor="#38bdf8"
-        cursorColorOnTarget="#38bdf8"
-        hideDefaultCursor={false}
-        size={36}
-        cornerSize={10}
-        thickness={2.5}
-        padding={6}
-        dotSize={4}
-        spinDuration={2}
-        hoverDuration={0.2}
-        parallaxOn={true}
-        matchRadius={true}
-      />
 
       {currentProductSlug ? (
         /* Product Detail View */
@@ -171,23 +194,58 @@ export function App() {
               if (window.history.length > 1) {
                 window.history.back();
               } else {
-                navigateTo('/');
+                navigateTo('/portfolio');
               }
             }}
             onNavigateProduct={(newSlug) => navigateTo(`/products/${newSlug}`)}
           />
         </Suspense>
+      ) : isDiscussPage ? (
+        /* Dedicated Discuss a Project Page (/discuss) */
+        <>
+          <KaviroxHeader />
+
+          <main id="main-content" className="relative min-h-screen bg-bg pt-24">
+            <Suspense fallback={<div className="w-full min-h-[600px] bg-bg" />}>
+              <ContactSection
+                isStandalonePage={true}
+                initialService={discussServiceParam}
+                onBack={() => navigateTo('/')}
+              />
+            </Suspense>
+          </main>
+
+          <Suspense fallback={<div className="w-full min-h-[120px] bg-bg" />}>
+            <KaviroxFooter />
+          </Suspense>
+        </>
+      ) : isPortfolioPage ? (
+        /* Dedicated Portfolio Page (/portfolio) */
+        <>
+          <KaviroxHeader />
+
+          <main id="main-content" className="relative min-h-screen bg-bg pt-24">
+            <Suspense fallback={<div className="w-full min-h-[600px] bg-bg" />}>
+              <ProductsSection
+                isStandalonePage={true}
+                onBack={() => navigateTo('/')}
+                onOpenProduct={(slug) => navigateTo(`/products/${slug}`)}
+              />
+            </Suspense>
+          </main>
+
+          <Suspense fallback={<div className="w-full min-h-[200px] bg-surface" />}>
+            <KaviroxFooter onNavigateProduct={(slug) => navigateTo(`/products/${slug}`)} />
+          </Suspense>
+        </>
       ) : (
-        /* Landing Page Order per docs/redesign-v2/05-landing-page-v2.md:
-           0 Preloader → 1 Header → 2 Hero → 3 Marquee → 4 Products → 5 Ways to work →
-           6 Services → 7 Solutions → 8 Process → 9 About → 10 FAQ → 11 Contact → 12 Footer
-        */
+        /* Landing Page Order (Projects live on /portfolio, not on main page) */
         <>
           {/* 1. Header (Liquid glass desktop, floating bar mobile) */}
           <KaviroxHeader />
 
           <main id="main-content" className="relative">
-            {/* 2. Hero: 100svh, centered composition, pure GradientASCII, ZERO particles */}
+            {/* 2. Hero: 100svh, centered composition, restrained GradientASCII */}
             <KaviroxHero />
 
             <Suspense fallback={<div className="w-full h-24 bg-bg" />}>
@@ -196,52 +254,27 @@ export function App() {
             </Suspense>
 
             <Suspense fallback={<div className="w-full min-h-[600px] bg-bg" />}>
-              {/* 4. Products: 7 products, honest badges, phone mocks with dedicated Particles background */}
-              <ProductsSection onOpenProduct={(slug) => navigateTo(`/products/${slug}`)} />
-            </Suspense>
-
-            <Suspense fallback={<div className="w-full min-h-[400px] bg-bg" />}>
-              {/* 5. How you can work with us: 4 cards with connector line & dedicated Particles background */}
-              <WorkWithUsSection />
-            </Suspense>
-
-            <Suspense fallback={<div className="w-full min-h-[600px] bg-bg" />}>
-              {/* 6. Services: 11 lines, 2-column featured first card, capability strip & dedicated Particles background */}
+              {/* 4. Services: 11 focused engineering & commerce lines */}
               <KaviroxServices />
             </Suspense>
 
             <Suspense fallback={<div className="w-full min-h-[600px] bg-bg" />}>
-              {/* 7. Process: How a project runs, Step 1..Step 6 with scroll-drawn line */}
+              {/* 5. Process: How a project runs, Step 1..Step 6 */}
               <KaviroxCapabilities />
             </Suspense>
 
             <Suspense fallback={<div className="w-full min-h-[300px] bg-bg" />}>
-              {/* 8. About and trust: Verifiable proof tiles, no invented stats */}
+              {/* 6. About and trust: Verifiable proof tiles */}
               <TrustSection />
-            </Suspense>
-
-            <Suspense fallback={<div className="w-full min-h-[400px] bg-bg" />}>
-              {/* 9. FAQ: Two-column accessible accordion */}
-              <FaqSection />
-            </Suspense>
-
-            <Suspense fallback={<div className="w-full min-h-[500px] bg-bg" />}>
-              {/* 10. Contact: Dual path (project / product), Soft Aurora, Shine Border */}
-              <ContactSection />
             </Suspense>
           </main>
 
           <Suspense fallback={<div className="w-full min-h-[200px] bg-surface" />}>
-            {/* 11. Footer: 4 columns, 7 product links, cropped wordmark watermark */}
-            <KaviroxFooter />
+            {/* 8. Footer: 4 columns, 7 product links, cropped wordmark watermark */}
+            <KaviroxFooter onNavigateProduct={(slug) => navigateTo(`/products/${slug}`)} />
           </Suspense>
         </>
       )}
-
-      {/* Global AI Assistant (48px round mobile, compact desktop pill, 85dvh bottom sheet) */}
-      <Suspense fallback={null}>
-        <KaviroxChatbot />
-      </Suspense>
     </div>
   );
 }

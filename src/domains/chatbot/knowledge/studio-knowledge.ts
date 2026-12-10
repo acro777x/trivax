@@ -69,7 +69,7 @@ export const PRODUCTS_KNOWLEDGE = [
   },
   {
     name: "GBU Student Data Management System",
-    slug: "gbu-sdsm",
+    slug: "gbu-sdms",
     category: "Institutional ERP",
     status: "Specified",
     tagline: "Role-based platform for student records and administration.",
@@ -236,5 +236,5 @@ At the end of your response, when helpful, include 1 or 2 interactive action but
   * [button:FitFuel Details|/products/fitfuel]
   * [button:Try-Out Details|/products/try-out]
   * [button:LAPS One Details|/products/laps-one]
-  * [button:GBU SDMS Details|/products/gbu-sdsm]`;
+  * [button:GBU SDMS Details|/products/gbu-sdms]`;
 }
